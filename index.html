@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prakarti Dubey, full-stack and AI developer</title>
+  <meta name="description" content="Prakarti Dubey builds full-stack and AI systems: agent tooling, computer vision and compilers.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff7a3d'/%3E%3C/svg%3E">
+</head>
+<body>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <header>
+    <a class="name" href="#top">Prakarti Dubey</a>
+    <nav aria-label="Main"><a href="#trace">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  </header>
+  <nav class="rail" aria-label="Projects"><a href="#trace">TRACE</a><a href="#rewind">REWIND</a><a href="#proofloop">Proofloop</a><a href="#traceopt">TraceOpt</a><a href="#logrotator">Log Rotator Agent</a><a href="#agentgit">AgentGit</a></nav>
+  <main id="top">
+    <section class="hero" data-station="hero">
+      <div>
+        <h1>I build systems that catch failure early.</h1>
+        <p>Prakarti Dubey, full-stack and AI developer. Scroll through the workshop and try each machine.</p>
+        <a class="cta" href="#trace">Start with TRACE</a>
+      </div>
+    </section>
+    <section class="station" id="trace" data-station="trace">
+      <article class="panel">
+        <h2>TRACE</h2>
+        <p class="kind">Team project</p>
+        <p>Warehouse safety that acts before the fall. It watches video, spots an unsafe load taking shape, and recommends a safer next placement.</p>
+        <p class="fact">Live React dashboard, streamed over WebSockets.</p>
+        <p class="stack">Python, FastAPI, YOLOv8, ByteTrack, MediaPipe, NetworkX, React</p>
+        <div class="actions">
+          <button type="button" data-act="trace">Try an unsafe stack</button>
+          <a href="https://github.com/prakartii/TRACE" target="_blank" rel="noopener">View code</a>
+        </div>
+        <p class="status" id="status-trace" role="status"></p>
+      </article>
+    </section>
+    <section class="station" id="rewind" data-station="rewind">
+      <article class="panel">
+        <h2>REWIND</h2>
+        <p class="kind">Samsung XR Hackathon</p>
+        <p>Turns first-person video into a highlight reel of about 15% of the footage, picked to cover the most distinct actions. Runs on CPU only.</p>
+        <p class="fact">59.7% of oracle action coverage, mAP 0.152.</p>
+        <p class="stack">FFmpeg, OpenCV, ActionFormer, CLIP, Docker</p>
+        <div class="actions">
+          <button type="button" data-act="rewind">Cut the highlight reel</button>
+          <a href="https://github.com/prakartii/samsung-xr-hackathon" target="_blank" rel="noopener">View code</a>
+        </div>
+        <p class="status" id="status-rewind" role="status"></p>
+      </article>
+    </section>
+    <section class="station" id="proofloop" data-station="proofloop">
+      <article class="panel">
+        <h2>Proofloop</h2>
+        <p class="kind">Team hackathon project</p>
+        <p>A reliability layer for AI agents. A diagnosed failure becomes an enforceable rule, and a release gate answers PASS or BLOCKED.</p>
+        <p class="fact">90 pytest tests and a React dashboard.</p>
+        <p class="stack">Python, FastAPI, SQLite, React</p>
+        <div class="actions">
+          <button type="button" data-act="proofloop">Add a rule to the gate</button>
+          <a href="https://github.com/prakartii/ForgeAI-hack" target="_blank" rel="noopener">View code</a>
+        </div>
+        <p class="status" id="status-proofloop" role="status"></p>
+      </article>
+    </section>
+    <section class="station" id="traceopt" data-station="traceopt">
+      <article class="panel">
+        <h2>TraceOpt</h2>
+        <p class="kind">Research prototype</p>
+        <p>A compiler framework that picks optimizations by what they cost to prove inside a zkVM, not only by speed.</p>
+        <p class="fact">On 16 unseen cases: halved the padded size once, kept the baseline 15 times, never picked a worse one, missed 3 wins.</p>
+        <p class="stack">C, LLVM, Clang, RISC Zero, Python</p>
+        <div class="actions">
+          <button type="button" data-act="traceopt">Unroll the loop</button>
+          <a href="https://github.com/prakartii/TraceOpt" target="_blank" rel="noopener">View code</a>
+        </div>
+        <p class="status" id="status-traceopt" role="status"></p>
+      </article>
+    </section>
+    <section class="station" id="logrotator" data-station="logrotator">
+      <article class="panel">
+        <h2>Log Rotator Agent</h2>
+        <p class="kind">Systems and LLM tools</p>
+        <p>Empties a bloated log without stopping the process writing to it. Snapshot, gzip, verify, then truncate in place, so the inode never changes.</p>
+        <p class="fact">Takes requests in plain English through LLM function calling.</p>
+        <p class="stack">Python, Linux system calls, Claude tool use</p>
+        <div class="actions">
+          <button type="button" data-act="logrotator">Rotate the log</button>
+          <a href="https://github.com/prakartii/Log-Rotator-Agent" target="_blank" rel="noopener">View code</a>
+        </div>
+        <p class="status" id="status-logrotator" role="status"></p>
+      </article>
+    </section>
+    <section class="station" id="agentgit" data-station="agentgit">
+      <article class="panel">
+        <h2>AgentGit</h2>
+        <p class="kind">Developer tool</p>
+        <p>Version control for AI agent runs. Record every tool call, replay it, fork from any step and diff the two histories.</p>
+        <p class="fact">An MCP proxy with content-addressed storage and a git-style CLI.</p>
+        <p class="stack">Python, MCP, SHA-256</p>
+        <div class="actions">
+          <button type="button" data-act="agentgit">Fork the run</button>
+          <a href="https://github.com/prakartii/agentgit-version-control-for-agent-runs" target="_blank" rel="noopener">View code</a>
+        </div>
+        <p class="status" id="status-agentgit" role="status"></p>
+      </article>
+    </section>
+    <section class="sheet" id="more">
+      <h2>Also built</h2>
+      <ul class="list">
+        <li><a href="https://github.com/prakartii/Algorithmic-Trading-Platform-" target="_blank" rel="noopener">QuantLab</a><p>Backtesting, paper trading and portfolio analytics in one app.</p></li>
+        <li><a href="https://github.com/prakartii/Maatri" target="_blank" rel="noopener">Maatri</a><p>Maternal healthcare platform: risk triage, referrals, QR intake and offline sync.</p></li>
+        <li><a href="https://bagelvoice.com" target="_blank" rel="noopener">Bagel</a><p>AI sales agent for real estate teams, in private preview. Built at LockedIn.</p></li>
+      </ul>
+    </section>
+    <section class="sheet" id="experience">
+      <h2>Experience</h2>
+      <ol class="list">
+        <li><h3>Bahbeta AI<span>Machine learning intern, Nov 2026 to now</span></h3><p>Multimodal models for prostate cancer outcomes from clinical data and PET/CT radiomics.</p></li>
+        <li><h3>LockedIn<span>Software developer, Oct 2026 to now</span></h3><p>Bagel setup flow with code-verified prices, Razorpay payments and Judge0 coding challenges.</p></li>
+        <li><h3>Open Health Agents<span>AI engineering intern, Jul to Oct 2026</span></h3><p>Data and retrieval infrastructure for a biomedical knowledge graph: FastAPI, Neo4j, PostgreSQL, OpenSearch.</p></li>
+        <li><h3>Laneway<span>Full-stack developer intern, Jul to Oct 2026</span></h3><p>React and Next.js features for the VAYO community platform.</p></li>
+      </ol>
+    </section>
+    <section class="sheet" id="about">
+      <h2>Background</h2>
+      <p>B.Tech in Computer Science and Engineering at VIT Vellore, 2024 to 2028. CGPA 9.01.</p>
+      <p>SheFi Season 17 Scholar. Top 50 finalist at SheBuilds among 700+ teams. Grand finalist at Girlathon 2026.</p>
+    </section>
+    <section class="sheet" id="contact">
+      <h2>Let's build something</h2>
+      <p>I'm glad to talk about internships and interesting problems.</p>
+      <div class="actions">
+        <a class="cta" href="mailto:prakarti.dubey2006@gmail.com">Email me</a>
+        <a href="https://github.com/prakartii" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/prakarti-dubey-838534321" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

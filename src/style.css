@@ -1,0 +1,55 @@
+/* Workshop theme: petrol ground, chalk type, one safety-orange accent. */
+:root{
+  --ground:#0f2a2e; --ground-2:#0a1f22; --chalk:#f1ede3; --muted:#a9c0bd;
+  --accent:#ff7a3d; --ink:#14201f; --line:#2c4b4f;
+  --display:"Bricolage Grotesque Variable",sans-serif; --body:"Instrument Sans Variable",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{background:var(--ground);color:var(--chalk);font:1.0625rem/1.55 var(--body)}
+#world{position:fixed;inset:0;width:100%;height:100lvh;touch-action:pan-y}
+header,main,.rail{position:relative;z-index:1}
+main{pointer-events:none}
+.hero>div,.panel,.sheet>*{pointer-events:auto}
+a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;gap:1rem;padding:1.1rem clamp(1rem,4vw,3.5rem);background:linear-gradient(var(--ground),transparent)}
+header a{text-decoration:none}
+header nav{display:flex;gap:1.4rem}
+.name{font-family:var(--display);font-weight:700}
+h1,h2,h3{font-family:var(--display);line-height:1.02;overflow-wrap:break-word;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6.4vw,5.6rem);font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(2.1rem,4.2vw,3.5rem);font-weight:750;letter-spacing:-.02em}
+h3{font-size:1.35rem}
+section{min-height:100svh;display:flex;align-items:center;padding:6rem clamp(1rem,6vw,6rem)}
+.hero>div{max-width:39rem;display:grid;gap:1.5rem;justify-items:start;text-shadow:0 2px 24px var(--ground-2)}
+.station{min-height:135svh}
+.panel{width:min(29rem,100%);display:grid;gap:.85rem;text-shadow:0 1px 12px var(--ground-2)}
+.kind,.stack,h3 span{color:var(--muted);font-size:.95rem}
+.fact{border-left:3px solid var(--accent);padding-left:.8rem}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;margin-top:.4rem}
+button,.cta{font:600 1rem var(--body);background:var(--accent);color:var(--ink);border:0;border-radius:6px;padding:.75rem 1.2rem;cursor:pointer;text-decoration:none;text-shadow:none}
+button:hover,.cta:hover{filter:brightness(1.1)}
+button:active,.cta:active{transform:translateY(1px)}
+.status{min-height:1.6em;font-weight:600}
+.no-webgl button[data-act]{display:none}
+.rail{position:fixed;z-index:2;right:1.2rem;bottom:1.2rem;display:flex;gap:1rem;font-size:.9rem;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.rail.on{opacity:1;visibility:visible}
+.rail a{text-decoration:none;color:var(--muted);padding-bottom:.2rem;border-bottom:2px solid transparent}
+.rail a[aria-current]{color:var(--chalk);border-color:var(--accent)}
+.sheet{min-height:auto;flex-direction:column;align-items:stretch;gap:1.5rem;background:var(--ground-2);padding-block:6rem;pointer-events:auto}
+.sheet>*{width:100%;max-width:64rem;margin-inline:auto}
+.list{list-style:none}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.5rem;padding-block:1.4rem;border-top:1px solid var(--line)}
+.list li>a{font:700 1.5rem var(--display)}
+h3 span{display:block;font-family:var(--body);font-weight:400;margin-top:.35rem}
+#contact{min-height:70svh;justify-content:center}
+@media (max-width:860px){
+  .station{align-items:flex-end;padding-bottom:2rem;min-height:150svh}
+  .hero{align-items:flex-end;padding-bottom:3rem}
+  .panel{background:color-mix(in srgb,var(--ground-2) 90%,transparent);border-radius:12px;padding:1.2rem;font-size:1rem}
+  .rail{display:none}
+  .list li{grid-template-columns:minmax(0,1fr);gap:.5rem}
+  header nav{gap:.9rem;font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -316,3 +316,4 @@ pre b{color:var(--code-k);font-weight:500}pre i{color:var(--code-s);font-style:n
   .typed{padding-block:.6rem}
 }
 @media (max-width:900px){.hero .intro{gap:1rem;padding:1.4rem}}
+.card.film.wide .film-head .summary{grid-column:1/-1;order:3;max-width:none;margin:0}

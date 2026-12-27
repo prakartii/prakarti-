@@ -99,9 +99,9 @@
         <div class="repo"><em>Project 1 of 6</em><span>prakartii/TRACE</span><a href="https://github.com/prakartii/TRACE" target="_blank" rel="noopener">Source code</a></div>
         <h2>TRACE</h2>
         <p class="kind">AI decision intelligence for warehouse operations</p>
-        <p class="summary">Turns warehouse camera streams into a chain of handling actions, flags risky behaviour and unsafe loads before they fail, and recommends a safer next placement.</p>
+        <p class="summary">Most warehouse damage is only reviewed after it happens. TRACE watches the camera feed, tracks people, boxes and pallets, flags risky handling and unstable loads, and recommends a safer next placement before the move is made.</p>
         <ol class="flow"><li>camera</li><li>YOLOv8</li><li>ByteTrack</li><li>MediaPipe</li><li>NetworkX</li><li>planner</li></ol>
-        <dl class="specs"><div><dt>Sees</dt><dd>Detects and tracks objects and worker and object interactions</dd></div><div><dt>Plans</dt><dd>Safe Action Planner scores other placements</dd></div><div><dt>Serves</dt><dd>React dashboard, streamed from FastAPI over WebSockets</dd></div></dl>
+        <dl class="specs"><div><dt>Sees</dt><dd>YOLOv8 and ByteTrack tracking, sampling faster when motion picks up</dd></div><div><dt>Judges</dt><dd>Behaviour, structure, conformance and environment checks, each stating how strong its evidence is</dd></div><div><dt>Plans</dt><dd>Safe Action Planner proposes a better placement and says why</dd></div><div><dt>Shows</dt><dd>Live React dashboard over WebSockets, incident replay and a what-if view</dd></div></dl>
         <details class="demo"><summary>Run demo</summary><div class="toy" data-toy="stack">
           <div class="bay" aria-hidden="true"><i class="box base"></i><i class="box mid"></i><i class="box top"></i><i class="ghost"></i></div>
           <label>Slide the top box<input type="range" min="0" max="100" value="50"></label>
@@ -114,7 +114,7 @@
       <article class="card film wide">
         <div class="tape film" aria-hidden="true"><div><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b><b> </b></div></div>
         <div class="repo"><em>Project 2 of 6</em><span>prakartii/samsung-xr-hackathon</span><a href="https://github.com/prakartii/samsung-xr-hackathon" target="_blank" rel="noopener">Source code</a></div>
-        <div class="film-head"><div><h2>REWIND</h2><p class="kind">Action-aware video summarisation, Samsung XR Hackathon</p></div><p class="summary">A CPU-only pipeline that cuts first-person video to a highlight reel of about 15% of the footage.</p><dl class="big"><div><dt>59.7%</dt><dd>oracle action coverage</dd></div><div><dt>0.152</dt><dd>mAP</dd></div><div><dt>15%</dt><dd>of footage kept</dd></div></dl></div>
+        <div class="film-head"><div><h2>REWIND</h2><p class="kind">Action-aware video summarisation, Samsung XR Hackathon</p></div><p class="summary">Turns long first-person video into a short highlight reel by choosing the moments that add the most new actions, not the busiest ones. Scored 0.327 on the challenge metric against 0.112 for evenly spaced clips, on CPU only, at 41 seconds per minute of video.</p><dl class="big"><div><dt>59.7%</dt><dd>oracle action coverage</dd></div><div><dt>0.152</dt><dd>mAP</dd></div><div><dt>15%</dt><dd>of footage kept</dd></div></dl></div>
         <ol class="flow"><li>FFmpeg</li><li>optical flow</li><li>ActionFormer + CLIP</li><li>selector</li></ol>
         <div class="toy" data-toy="reel">
           <ol class="strip" aria-label="Forty sample clips"></ol>
@@ -129,9 +129,9 @@
         <div class="repo"><em>Project 3 of 6</em><span>prakartii/ForgeAI-hack</span><a href="https://github.com/prakartii/ForgeAI-hack" target="_blank" rel="noopener">Source code</a></div>
         <h2>Proofloop</h2>
         <p class="kind">Reliability layer for AI agents (FailureFoundry)</p>
-        <p class="summary">Instruments agent runs, captures structured traces of every tool call, and turns a diagnosed failure into a rule so the same mistake cannot ship twice.</p>
+        <p class="summary">Fixing a prompt does not prove an AI agent will not fail the same way again. Proofloop turns a diagnosed failure into an executable behaviour contract, enforces it while the agent runs, and blocks the release until the evidence passes.</p>
         <ol class="flow"><li>agent run</li><li>trace</li><li>evaluation</li><li>rule</li><li>release gate</li></ol>
-        <dl class="specs"><div><dt>Built</dt><dd>FastAPI service for failure rules</dd></div><div><dt>Gate</dt><dd>PASS or BLOCKED, computed from evaluation metrics</dd></div><div><dt>Tested</dt><dd>90 passing pytest tests</dd></div><div><dt>UI</dt><dd>React dashboard</dd></div></dl>
+        <dl class="specs"><div><dt>Proving ground</dt><dd>A multi-agent insurance claims system on 2,500 synthetic claims</dd></div><div><dt>Hardening</dt><dd>Four levels of harder challenges, kept as a regression suite</dd></div><div><dt>Gate</dt><dd>PASS or BLOCKED from eight checks on computed metrics</dd></div><div><dt>Built</dt><dd>FastAPI, React dashboard, 90 passing pytest tests</dd></div></dl>
         <details class="demo"><summary>Run demo</summary><div class="toy console" data-toy="gate">
           <pre><span>$ release check build-142</span>
 agent step   send_refund()
@@ -148,9 +148,9 @@ known bug    refund sent twice</pre>
         <div class="repo"><em>Project 4 of 6</em><span>prakartii/TraceOpt</span><a href="https://github.com/prakartii/TraceOpt" target="_blank" rel="noopener">Source code</a></div>
         <h2>TraceOpt</h2>
         <p class="kind">Proving-cost-aware compiler optimization, research prototype</p>
-        <p class="summary">Chooses compiler optimizations by what they cost to prove inside a zkVM, not only by speed.</p>
+        <p class="summary">Inside a zero-knowledge virtual machine, proving a program costs far more than running it, so an optimization that helps on a CPU can make the proof more expensive. TraceOpt predicts that cost and picks the loop unrolling that lowers it, or leaves the code alone.</p>
         <ol class="flow"><li>C</li><li>LLVM passes</li><li>zkVM trace</li><li>proving cost</li></ol>
-        <dl class="specs"><div><dt>Built</dt><dd>C, LLVM, Clang, RISC Zero, Python</dd></div><div><dt>Result</dt><dd>On 16 unseen cases: halved padded size once, kept baseline 15 times, never worse, missed 3 wins</dd></div></dl>
+        <dl class="specs"><div><dt>How</dt><dd>C to LLVM IR with Clang, unroll variants, a cost model calibrated on RISC Zero</dd></div><div><dt>Accuracy</dt><dd>8.3% mean cycle error on held-out variants</dd></div><div><dt>Result</dt><dd>On 16 unseen cases: halved padded proving size once, kept the baseline 15 times, never worse, missed 3 wins</dd></div></dl>
         <details class="demo"><summary>Run demo</summary><div class="toy" data-toy="pad">
           <label>Trace rows <b data-rows></b><input type="range" min="300" max="2000" value="1100"></label>
           <label class="switch"><input type="checkbox"><i></i>Unroll the loop (about 12% fewer rows)</label>
@@ -165,9 +165,9 @@ known bug    refund sent twice</pre>
         <div class="repo"><em>Project 5 of 6</em><span>prakartii/Log-Rotator-Agent</span><a href="https://github.com/prakartii/Log-Rotator-Agent" target="_blank" rel="noopener">Source code</a></div>
         <h2>Log Rotator Agent</h2>
         <p class="kind">Systems tooling with LLM function calling</p>
-        <p class="summary">A Linux-native agent that rotates a bloated log from a plain-English request, without interrupting the process writing to it.</p>
+        <p class="summary">Deleting or renaming a log while a program is still writing to it breaks things. This agent copies, compresses and verifies the log, then empties it in place, so the writer carries on. You ask for it in plain English.</p>
         <ol class="flow"><li>snapshot</li><li>SHA-256</li><li>gzip</li><li>verify</li><li>ftruncate</li></ol>
-        <dl class="specs"><div><dt>Method</dt><dd>Atomic snapshot, gzip archive, then in-place truncation with ftruncate()</dd></div><div><dt>Safety</dt><dd>SHA-256 integrity checks, TOCTOU-safe file validation</dd></div><div><dt>Built</dt><dd>Python, Linux system calls, Claude tool use</dd></div></dl>
+        <dl class="specs"><div><dt>Method</dt><dd>Snapshot, gzip archive, verify, then ftruncate() on the same file</dd></div><div><dt>Safety</dt><dd>SHA-256 checks, file locking, protection against the file being swapped mid-operation</dd></div><div><dt>Interface</dt><dd>Command line, Claude tool use and an MCP server</dd></div><div><dt>Tested</dt><dd>Stress tests with real processes writing during rotation</dd></div></dl>
         <details class="demo"><summary>Run demo</summary><div class="toy" data-toy="log">
           <p class="meter"><span>inode 1048602</span><span data-size></span></p>
           <pre data-tail aria-label="Simulated log tail"></pre>
@@ -179,7 +179,7 @@ known bug    refund sent twice</pre>
       <article class="card graphline wide">
         <div class="tape commits" aria-hidden="true"><div><b>record</b><b>replay</b><b>fork</b><b>diff</b><b>record</b><b>replay</b><b>fork</b><b>diff</b><b>record</b><b>replay</b><b>fork</b><b>diff</b><b>record</b><b>replay</b><b>fork</b><b>diff</b></div></div>
         <div class="repo"><em>Project 6 of 6</em><span>prakartii/agentgit-version-control-for-agent-runs</span><a href="https://github.com/prakartii/agentgit-version-control-for-agent-runs" target="_blank" rel="noopener">Source code</a></div>
-        <div class="film-head"><div><h2>AgentGit</h2><p class="kind">Version control for AI agent runs</p></div><p class="summary">Records every tool call, replays it, forks from any step and diffs the histories.</p></div>
+        <div class="film-head"><div><h2>AgentGit</h2><p class="kind">Version control for AI agent runs</p></div><p class="summary">AI agent runs are hard to reproduce. AgentGit records every tool call between an agent and its MCP servers, then replays the run without a model or server, forks it at any step and diffs the results. In CI, a run that drifts fails the build.</p></div>
         <ol class="flow"><li>agent</li><li>MCP proxy</li><li>record</li><li>replay / fork / diff</li></ol>
         <div class="toy" data-toy="commits">
           <svg viewBox="0 0 800 130" role="group" aria-label="Recorded agent run. Pick a step to fork from."></svg>

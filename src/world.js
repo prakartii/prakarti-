@@ -1,10 +1,10 @@
-// The building: nine baked floors, stacked. Scrolling lifts upper floors away.
+// The building: eight baked floors, stacked. Scrolling lifts upper floors away.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { behaviours } from './behaviours.js';
 
-export const ORDER = ['roof', 'trace', 'rewind', 'proofloop', 'traceopt', 'logrotator', 'agentgit', 'studio', 'office'];
+export const ORDER = ['roof', 'office', 'trace', 'rewind', 'proofloop', 'traceopt', 'logrotator', 'agentgit'];
 const GAP = 5.3;
 const TEXT = { ink: '#4a3d5c', white: '#ffffff', coral: '#ef8a72' };
 // Wall-top corner cap, tinted like each room's trim.
@@ -57,12 +57,6 @@ export async function createWorld(canvas, { reduced, onProgress, say }) {
   const now = { floor: 0, wide: 1, dx: 0, zoomNow: 1, ox: -0.175, oy: 0 };
   let bounce = 0;
 
-  // Small paper-like confetti drifting around the floor in view.
-  const COUNT = 48, confetti = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.025, 0.11), new THREE.MeshBasicMaterial(), COUNT);
-  const colours = ['#2b44d0', '#f2a93b', '#c2415d', '#4fb894', '#9a86d8'].map(c => new THREE.Color(c));
-  const bits = Array.from({ length: COUNT }, (_, i) => { confetti.setColorAt(i, colours[i % 5]); return { r: 7.5 + Math.random() * 5, a: Math.random() * 6.28, y: Math.random() * 12, v: 0.1 + Math.random() * 0.3, s: 0.5 + Math.random() }; });
-  confetti.frustumCulled = false; scene.add(confetti);
-  const dummy = new THREE.Object3D();
   const pointer = new THREE.Vector2();
   const resize = () => { width = canvas.clientWidth; height = canvas.clientHeight; renderer.setSize(width, height, false); camera.aspect = width / height; };
   addEventListener('resize', resize); resize();
@@ -122,14 +116,6 @@ export async function createWorld(canvas, { reduced, onProgress, say }) {
     now.ox += (ox - now.ox) * k; now.oy += (oy - now.oy) * k;
     camera.setViewOffset(width, height, width * now.ox, height * now.oy, width, height);
     bounce = Math.max(0, bounce - dt * 1.3);
-    const cy = -now.floor * GAP;
-    bits.forEach((b, i) => {
-      const fall = (((b.y - (reduced ? 0 : t * b.v)) % 12) + 12) % 12;
-      dummy.position.set(Math.cos(b.a + (reduced ? 0 : t * 0.04)) * b.r, cy - 3 + fall, Math.sin(b.a + (reduced ? 0 : t * 0.04)) * b.r - 3);
-      dummy.rotation.set(t * b.v * 3 + i, t * b.v * 2, i);
-      dummy.scale.setScalar(b.s); dummy.updateMatrix(); confetti.setMatrixAt(i, dummy.matrix);
-    });
-    confetti.instanceMatrix.needsUpdate = true;
     if (from === null) drag *= 1 - Math.min(1, dt * 1.2);
     renderer.render(scene, camera);
   });

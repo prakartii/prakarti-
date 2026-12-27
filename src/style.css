@@ -36,12 +36,12 @@ section{padding-block:6rem 0}
 .link{font-weight:500;font-size:.92rem;color:var(--accent)}
 .hero{position:relative;padding-block:3rem 4rem;display:grid;gap:2.5rem}
 .hero::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.5;mask-image:radial-gradient(60% 70% at 70% 30%,#000,transparent)}
-.stage{position:relative;--x:74%;--y:50%;--size:clamp(100px,13.5vw,170px)}
+.stage{position:relative;--hx:.74;--hy:.5;--size:clamp(100px,13.5vw,170px)}
 .type{padding-block:2.5rem 2rem}
 .type h1,.type .h1{display:grid;font-size:clamp(4rem,15.5vw,11.5rem);font-weight:650;line-height:.86;letter-spacing:-.065em}
 .type h1 span:last-child,.type .h1 span:last-child{padding-left:1.1em}
 .type p{margin-top:1.6rem;font-size:clamp(1.25rem,2.6vw,2rem);font-weight:500;letter-spacing:-.025em;line-height:1.2}
-.lens{position:absolute;inset:-6rem -12rem;padding:8.5rem 12rem 8rem;background:#b4f461;color:#0c1204;clip-path:circle(var(--size) at calc(var(--x) + 12rem) calc(var(--y) + 6rem));pointer-events:none;user-select:none}
+.lens{position:absolute;inset:-6rem -12rem;padding:8.5rem 12rem 8rem;background:#b4f461;color:#0c1204;clip-path:circle(var(--size) at calc(var(--x, calc((100% - 24rem) * var(--hx))) + 12rem) calc(var(--y, calc((100% - 12rem) * var(--hy))) + 6rem));pointer-events:none;user-select:none}
 .intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3.5rem;align-items:start}
 .hero-text{display:grid;gap:1.3rem}
 .hero-text p{color:var(--muted);font-size:1.12rem;max-width:33em}
@@ -144,7 +144,7 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem 2.5rem;color:var(--
   .intro,.grid,.two,#contact{grid-template-columns:minmax(0,1fr)}
   .hero{gap:1rem;padding-block:1.5rem 3rem}
   .intro{gap:2rem}
-  .stage{--x:80%;--y:28%;--size:72px}
+  .stage{--hx:.8;--hy:.28;--size:72px}
   .table a{grid-template-columns:minmax(0,1fr)}
   .table a::after{display:none}
   .table span,.table em,.table a>:first-child{grid-area:auto;text-align:left}

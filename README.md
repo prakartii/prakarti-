@@ -1,13 +1,13 @@
 # Prakarti Dubey, portfolio
 
-An engineering portfolio, dark by default with a light theme: internships first, then projects, each with code cards, rotatable 3D scenes and a small demo on made-up sample data (`src/toys.js`). The 3D models are written in Blender Python (`blender/`), lit and baked in Cycles, and drawn with Three.js. Scrolling uses Lenis, animation uses GSAP.
+A pastel 3D building where each floor is a project or an internship. Models are written in Blender Python (`blender/`), lit and baked in Cycles, and shown with Three.js. Scroll motion uses Lenis, animation uses GSAP, and every project has a small interactive demo (`src/toys.js`) with made-up sample data.
 
 ```sh
 npm install
 npm run dev
 ```
 
-Rebuild the 3D rooms (needs `pip install bpy opencv-python-headless`):
+Rebuild the floors (needs `pip install bpy opencv-python-headless`):
 
 ```sh
 cd blender && python bake.py roof trace rewind proofloop traceopt logrotator agentgit studio office

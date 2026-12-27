@@ -107,6 +107,16 @@ label{display:grid;gap:.2rem;font-weight:600;font-size:.88rem}
 .graphline .film-head{grid-template-columns:auto 1fr}
 .graphline .summary{font-size:.95rem}
 
+/* chapter titles: a full-width band where experience and projects begin */
+.chapter{pointer-events:auto;background:var(--night);color:var(--paper);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.6rem 2rem;padding:clamp(4.6rem,11svh,7rem) max(1rem,calc((100% - 72rem)/2)) 2rem;border-bottom:8px solid var(--amber)}
+.chapter h2{font-size:clamp(3.2rem,9vw,7rem);line-height:.95}
+.chapter p{font:500 .9rem var(--mono);color:var(--amber)}
+#sec-projects{border-color:var(--cobalt)}#sec-projects p{color:#9db0ff}
+.roles h3{font:600 1.6rem var(--display)}
+.repo em{font-style:normal;font-weight:500;background:var(--ink);color:var(--paper);border-radius:4px;padding:.1rem .45rem;white-space:nowrap}
+.repo{align-items:center;justify-content:flex-start}.repo a{margin-left:auto}
+.film .repo em{background:var(--amber);color:var(--night)}
+
 /* homepage */
 .hero{position:relative;padding-bottom:6.5rem}
 .intro{max-width:37rem;gap:1rem}
@@ -293,3 +303,16 @@ pre b{color:var(--code-k);font-weight:500}pre i{color:var(--code-s);font-style:n
 }
 @media (min-width:901px) and (max-height:900px){ .hero h1{font-size:min(7.6vw,13vh)} .about{font-size:.95rem} }
 @media (max-width:900px){ .card.wide .film-head{grid-template-columns:minmax(0,1fr);gap:.6rem} }
+
+/* homepage breathing room: fewer things, wider gaps */
+.hero .intro{gap:1.5rem}
+.hero .roleline{gap:.6rem}
+.hero .row{gap:1rem;margin-top:.5rem}
+.ribbons{height:3.4rem}
+.ribbons .r2{bottom:.9rem}
+@media (min-width:901px) and (max-height:900px){
+  .hero{padding-top:4.8rem;padding-bottom:4.6rem}
+  .hero .intro{gap:clamp(.9rem,2.6vh,1.5rem)}
+  .typed{padding-block:.6rem}
+}
+@media (max-width:900px){.hero .intro{gap:1rem;padding:1.4rem}}

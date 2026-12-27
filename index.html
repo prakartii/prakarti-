@@ -10,8 +10,18 @@
 <body>
   <div id="loader" role="status"><p>Loading</p><div><i></i></div></div>
   <canvas id="world" aria-hidden="true"></canvas>
-  <header><a class="name" href="#top">Prakarti Dubey</a><nav aria-label="Main"><a href="#sec-experience">Experience</a><a href="#sec-projects">Projects</a><a href="#about">Skills</a><a href="#contact">Contact</a></nav></header>
+  <header><a class="name" href="#top">Prakarti Dubey</a><nav aria-label="Main"><a href="#sec-experience">Experience</a><a href="#sec-projects">Projects</a><a href="#about">Skills</a><a href="#contact">Contact</a><button type="button" data-term aria-label="Open terminal" title="Terminal (press `)">&gt;_</button></nav></header>
   <nav class="lift" aria-label="Floors"><a href="#experience" data-go="experience"><span>Experience</span></a><a href="#trace" data-go="trace"><span>TRACE</span></a><a href="#rewind" data-go="rewind"><span>REWIND</span></a><a href="#proofloop" data-go="proofloop"><span>Proofloop</span></a><a href="#traceopt" data-go="traceopt"><span>TraceOpt</span></a><a href="#logrotator" data-go="logrotator"><span>Log Rotator Agent</span></a><a href="#agentgit" data-go="agentgit"><span>AgentGit</span></a><a href="#contact" data-go="contact"><span>Contact</span></a></nav>
+  <dialog id="term" aria-label="Terminal">
+    <div class="term-bar"><span>prakarti@portfolio: ~</span><button type="button" data-close aria-label="Close terminal">×</button></div>
+    <div class="term-out" role="log" data-lenis-prevent><pre aria-hidden="true">███  ███   ██  █  █  ██  ███  ███ ███
+█  █ █  █ █  █ █ █  █  █ █  █  █   █ 
+███  ███  ████ ██   ████ ███   █   █ 
+█    █ █  █  █ █ █  █  █ █ █   █   █ 
+█    █  █ █  █ █  █ █  █ █  █  █  ███</pre><p>Type a command and press Enter, or tap one below. Start with "help".</p></div>
+    <div class="term-cmds"><button type="button" data-run-cmd="help">help</button><button type="button" data-run-cmd="about">about</button><button type="button" data-run-cmd="experience">experience</button><button type="button" data-run-cmd="projects">projects</button><button type="button" data-run-cmd="skills">skills</button><button type="button" data-run-cmd="contact">contact</button></div>
+    <form><label for="term-in">$</label><input id="term-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help"></form>
+  </dialog>
   <main id="top">
     <section class="station hero side-left" id="home" data-floor="roof" data-side="left" data-hero>
       <div class="intro">
@@ -19,7 +29,7 @@
         <h1><span>Prakarti</span> <em>Dubey</em></h1>
         <p class="headline">I build AI that is <strong>reliable enough to trust</strong>.</p>
         <p class="roleline"><span>Software Developer @ <a href="#lockedin">LockedIn</a></span><span>ML Intern @ <a href="#bahbeta">Bahbeta AI</a></span><span>CS @ VIT, class of 2028 · CGPA 9.01</span></p>
-        <p class="typed" aria-label="Currently building AI agent reliability gates, survival models, retrieval pipelines and developer tools"><span aria-hidden="true">$ building </span><span data-typed aria-hidden="true">release gates for AI agents</span><i aria-hidden="true"></i></p>
+        <p class="typed" aria-label="Currently building AI agent reliability gates, survival models, retrieval pipelines and developer tools"><span aria-hidden="true">$ building </span><span data-typed aria-hidden="true">release gates for AI agents</span><i aria-hidden="true"></i><button type="button" data-term>open terminal</button></p>
         <div class="row"><a class="btn" href="#sec-experience">View experience</a><a class="btn alt" href="https://github.com/prakartii" target="_blank" rel="noopener">GitHub</a><a class="btn alt" href="https://www.linkedin.com/in/prakarti-dubey-838534321" target="_blank" rel="noopener">LinkedIn</a><a class="link" href="mailto:prakarti.dubey2006@gmail.com">Email</a></div>
       </div>
       <div class="ribbons" aria-hidden="true"><div class="tape r2" aria-hidden="true"><div><b>LLM agents</b><b>RAG</b><b>Computer vision</b><b>Survival analysis</b><b>Compilers</b><b>Linux systems</b><b>Developer tools</b><b>Evaluation</b><b>LLM agents</b><b>RAG</b><b>Computer vision</b><b>Survival analysis</b><b>Compilers</b><b>Linux systems</b><b>Developer tools</b><b>Evaluation</b><b>LLM agents</b><b>RAG</b><b>Computer vision</b><b>Survival analysis</b><b>Compilers</b><b>Linux systems</b><b>Developer tools</b><b>Evaluation</b><b>LLM agents</b><b>RAG</b><b>Computer vision</b><b>Survival analysis</b><b>Compilers</b><b>Linux systems</b><b>Developer tools</b><b>Evaluation</b></div></div></div>

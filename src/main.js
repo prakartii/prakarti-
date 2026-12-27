@@ -8,16 +8,18 @@ import './style.css';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { initToys } from './toys.js';
+import { initTerminal } from './terminal.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stations = [...document.querySelectorAll('.station')];
 const links = [...document.querySelectorAll('.lift a')];
 const canvas = document.getElementById('world');
 const loader = document.getElementById('loader');
-if (!reduced) new Lenis({ autoRaf: true, anchors: true });
+const lenis = reduced ? null : new Lenis({ autoRaf: true, anchors: true });
 
 let world = null, ORDER = [];
 initToys({ act: id => world?.act(id) });
+initTerminal({ lenis });
 
 const hide = () => loader.classList.add('done');
 import('./world.js')

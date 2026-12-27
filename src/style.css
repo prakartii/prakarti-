@@ -317,3 +317,26 @@ pre b{color:var(--code-k);font-weight:500}pre i{color:var(--code-s);font-style:n
 }
 @media (max-width:900px){.hero .intro{gap:1rem;padding:1.4rem}}
 .card.film.wide .film-head .summary{grid-column:1/-1;order:3;max-width:none;margin:0}
+
+/* terminal */
+header nav button{font:500 .85rem var(--mono);background:none;color:var(--amber);border:1px solid #4a5173;border-radius:5px;padding:0 .4rem}
+.typed button{margin-left:auto;font:500 .72rem var(--mono);background:var(--night-2);color:var(--amber);border:1px solid #4a5173;border-radius:5px;padding:.2rem .5rem;white-space:nowrap}
+.typed{display:flex;align-items:center;white-space:pre-wrap}
+.term-open{overflow:hidden}
+#term{width:min(46rem,100% - 1.5rem);height:min(34rem,100dvh - 3rem);max-width:none;max-height:none;margin:auto;padding:0;border:1px solid #4a5173;border-radius:14px;overflow:hidden;background:var(--night);color:#dfe3f5;font:500 .85rem/1.6 var(--mono);box-shadow:0 30px 80px #10162e66}
+#term[open]{display:flex;flex-direction:column}
+#term::backdrop{background:#10162e66;backdrop-filter:blur(3px)}
+.term-bar{display:flex;justify-content:space-between;align-items:center;padding:.4rem .5rem .4rem 1rem;background:var(--night-2);border-bottom:3px solid var(--amber)}
+.term-bar button{background:none;border:0;color:inherit;font-size:1.3rem;line-height:1;padding:.2rem .6rem}
+.term-out{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:1rem}
+.term-out p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.term-out pre{margin:0 0 .8rem;color:var(--amber);font:500 clamp(.45rem,1.9vw,.85rem)/1.15 ui-monospace,Menlo,Consolas,monospace}
+.term-out .echo{margin-top:.8rem;color:#8fd3ff}
+.term-out .hi{color:var(--amber);margin-top:.35rem}
+.term-out .dim{color:#9aa2c8}.term-out .err{color:#ff9bb0}
+.term-out a{color:#8fd3ff}
+.term-cmds{display:flex;flex-wrap:wrap;gap:.4rem;padding:.6rem 1rem}
+.term-cmds button{font:500 .75rem var(--mono);background:var(--night-2);color:#dfe3f5;border:1px solid #4a5173;border-radius:6px;padding:.3rem .6rem}
+#term form{display:flex;gap:.6rem;align-items:center;padding:.6rem 1rem;border-top:1px solid #2c365e;color:#6ee7a8}
+#term input{flex:1;min-width:0;background:none;border:0;color:#fff;font:500 1rem var(--mono);padding:.2rem}
+@media (max-width:600px){header nav{gap:.7rem;font-size:.8rem}.typed{flex-wrap:wrap}}

@@ -1,95 +1,112 @@
+// The building: nine baked floors, stacked. Scrolling lifts upper floors away.
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { builders, C } from './machines.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { behaviours } from './behaviours.js';
 
-export function createWorld(canvas, { reduced }) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+export const ORDER = ['roof', 'trace', 'rewind', 'proofloop', 'traceopt', 'logrotator', 'agentgit', 'studio', 'office'];
+const GAP = 5.3;
+const TEXT = { ink: '#4a3d5c', white: '#ffffff', coral: '#ef8a72' };
+// Wall-top corner cap, tinted like each room's trim.
+const CORNER = { trace: '#8fc4a5', rewind: '#e58fa6', proofloop: '#8fb5e4', traceopt: '#f6bd9a', logrotator: '#a996dc', agentgit: '#ee9a86', studio: '#f6bd9a', office: '#80b98c' };
+const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+
+export async function createWorld(canvas, { reduced, onProgress, say }) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new THREE.Scene();
-  const ground = 0x0f2a2e;
-  scene.background = new THREE.Color(ground);
-  scene.fog = new THREE.Fog(ground, 30, 100);
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.45;
-  const sun = new THREE.DirectionalLight(0xfff1dc, 2.2); sun.position.set(6, 12, 8); scene.add(sun);
-  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 200);
+  const camera = new THREE.PerspectiveCamera(22, 1, 1, 400);
+  const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+  const textures = new THREE.TextureLoader();
+  let done = 0;
 
-  const say = id => text => { document.getElementById(`status-${id}`).textContent = text; };
-  const machines = Object.entries(builders).map(([id, build], i) => {
-    const m = build(say(id));
-    m.id = id;
-    m.home = new THREE.Vector3(i * 20, 0, i % 2 ? -6 : 0);
-    m.group.position.copy(m.home);
-    scene.add(m.group);
-    return m;
-  });
-
-  // The line that joins the machines, with packets travelling along it.
-  const path = new THREE.CatmullRomCurve3(machines.map(m => m.home.clone().setY(-0.45)));
-  scene.add(new THREE.Mesh(new THREE.TubeGeometry(path, 300, 0.09, 8), new THREE.MeshStandardMaterial({ color: C.steel })));
-  const packets = Array.from({ length: 14 }, () => {
-    const p = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 0.32), new THREE.MeshStandardMaterial({ color: C.accent, emissive: C.accent, emissiveIntensity: 0.6 }));
-    scene.add(p); return p;
-  });
-  const floor = new THREE.GridHelper(240, 120, 0x1f4449, 0x17393e); floor.position.set(50, -1.4, 0); scene.add(floor);
-
-  const id2yaw = { proofloop: -0.7 };
-  let width = 0, height = 0, index = 0, shown = 0, drag = 0, dragging = null, moved = 0;
-  const pointer = new THREE.Vector2();
-  function resize() {
-    width = canvas.clientWidth; height = canvas.clientHeight;
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
+  async function load(id) {
+    const [gltf, map] = await Promise.all([loader.loadAsync(`./floors/${id}.glb`), textures.loadAsync(`./floors/${id}.webp`)]);
+    map.flipY = false; map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+    const group = gltf.scene, materials = [], nodes = {};
+    const baked = new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide, transparent: true });
+    materials.push(baked);
+    for (const node of [...group.children]) {
+      const name = node.name;
+      let material = baked;
+      if (name.startsWith('t_')) { material = new THREE.MeshBasicMaterial({ color: TEXT[name.slice(2)] ?? '#4a3d5c', transparent: true }); materials.push(material); }
+      else if (name.startsWith('d_')) { material = baked.clone(); materials.push(material); nodes[name.slice(2)] = node; node.userData = { p: node.position.clone(), material }; }
+      node.traverse(o => { if (o.isMesh) o.material = material; });
+    }
+    if (CORNER[id]) {
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.47, 0.18, 0.6), new THREE.MeshBasicMaterial({ color: CORNER[id], transparent: true }));
+      cap.position.set(-5, 4.47, -5.07); group.add(cap); materials.push(cap.material);
+    }
+    scene.add(group);
+    onProgress(++done / ORDER.length);
+    let behaviour = behaviours[id]?.(nodes, say(id));
+    try { behaviour?.update?.(0, 0); } catch (err) { console.warn(`floor ${id}: animation skipped`, err); behaviour = null; }
+    return { id, group, materials, behaviour };
   }
+  const floors = await Promise.all(ORDER.map(load));
+
+  let width = 1, height = 1, drag = 0, spin = 0, from = null, moved = 0;
+  let state = { floor: 0, wide: 1, desk: -1, zoom: 1, left: 0 };
+  const now = { ...state, dx: 0, zoomNow: 1 };
+  const pointer = new THREE.Vector2();
+  const resize = () => { width = canvas.clientWidth; height = canvas.clientHeight; renderer.setSize(width, height, false); camera.aspect = width / height; };
   addEventListener('resize', resize); resize();
   addEventListener('pointermove', e => {
     pointer.set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5);
-    if (dragging !== null) { drag += (e.clientX - dragging) * 0.008; moved += Math.abs(e.clientX - dragging); dragging = e.clientX; }
+    if (from !== null) { drag = THREE.MathUtils.clamp(drag + (e.clientX - from) * 0.005, -0.6, 0.6); moved += Math.abs(e.clientX - from); from = e.clientX; }
   });
-  canvas.addEventListener('pointerdown', e => { dragging = e.clientX; moved = 0; });
-  addEventListener('pointercancel', () => (dragging = null));
+  canvas.addEventListener('pointerdown', e => { from = e.clientX; moved = 0; });
+  addEventListener('pointercancel', () => (from = null));
   addEventListener('pointerup', () => {
-    if (dragging !== null && moved < 6 && index > 0.6) machines[Math.round(index) - 1]?.act();
-    dragging = null;
+    if (from !== null && moved < 6 && now.wide < 0.3) floors[Math.round(now.floor)]?.behaviour?.act?.();
+    from = null;
   });
 
-  const pos = new THREE.Vector3(), aim = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3();
-  // Station 0 is the overview; station n looks at machine n-1.
-  function view(i, outPos, outAim) {
-    const narrow = width < 861;
-    if (i === 0) { outPos.set(narrow ? -26 : -19, narrow ? 20 : 13, narrow ? 36 : 22); outAim.set(narrow ? 14 : 19, 0, -4); return; }
-    const h = machines[i - 1].home;
-    const d = narrow ? Math.max(20, 10.5 / camera.aspect) : 15.5;
-    outPos.set(h.x, h.y + d * 0.36, h.z + d); outAim.set(h.x, h.y + 1.4, h.z);
-  }
-
+  const target = new THREE.Vector3(), dir = new THREE.Vector3();
   const timer = new THREE.Timer(); timer.connect(document);
+  const tan = Math.tan(THREE.MathUtils.degToRad(11));
   renderer.setAnimationLoop(() => {
     timer.update();
     const dt = Math.min(timer.getDelta(), 0.05), t = timer.getElapsed();
-    shown = reduced ? index : shown + (index - shown) * Math.min(1, dt * 5);
-    const lo = Math.floor(shown), hi = Math.min(lo + 1, machines.length);
-    let f = shown - lo; f = f * f * (3 - 2 * f);
-    view(lo, pos, aim); view(hi, a, b); pos.lerp(a, f); aim.lerp(b, f);
-    if (!reduced) { pos.x += pointer.x * 1.2; pos.y -= pointer.y * 0.8; }
-    camera.position.copy(pos); camera.lookAt(aim);
-    // Shift the picture so the text column never covers the machine.
-    const k = Math.min(shown, 1), narrow = width < 861;
-    camera.setViewOffset(width, height, narrow ? 0 : -width * (0.27 - 0.07 * k), narrow ? height * (0.17 + 0.03 * k) : 0, width, height);
+    const k = reduced ? 1 : Math.min(1, dt * 4.5);
+    for (const key of ['floor', 'wide', 'left']) now[key] += (state[key] - now[key]) * k;
+    const deskX = state.desk < 0 ? 0 : [-1.5, -0.6, 0.4, 1.2][state.desk];
+    now.dx += (deskX - now.dx) * k;
+    now.zoomNow += (state.zoom - now.zoomNow) * k;
 
-    if (dragging === null) drag *= 1 - Math.min(1, dt * 1.5);
-    const near = Math.round(shown) - 1;
-    machines.forEach((m, i) => {
-      m.group.rotation.y = (id2yaw[m.id] ?? 0) + (i === near ? drag : 0);
-      if (Math.abs(i - near) < 3 || shown < 1) m.update(reduced ? 0 : t, dt);
+    const narrow = width <= 900, close = 1 - now.wide;
+    floors.forEach((f, j) => {
+      const above = ease(now.floor - j) * close, below = ease(j - now.floor) * close;
+      f.group.position.y = -j * GAP + above * 16 - below * 7;
+      const alpha = 1 - ease((now.floor - j) * 1.35) * close;
+      const under = 1 - ease((j - now.floor) * 1.1) * close;
+      const o = Math.min(alpha, under);
+      f.group.visible = o > 0.02;
+      f.materials.forEach(m => { m.opacity = o; m.depthWrite = o > 0.6; });
+      f.group.rotation.y = Math.abs(j - now.floor) < 0.6 ? drag : now.wide * drag;
+      if (f.group.visible && !reduced) f.behaviour?.update?.(t, dt);
+      else f.behaviour?.update?.(0, dt);
     });
-    packets.forEach((p, i) => { const u = ((reduced ? 0 : t * 0.025) + i / packets.length) % 1; path.getPointAt(u, p.position); p.rotation.set(u * 30, u * 20, 0); });
+
+    // Fit a 14.5 x 11 room into the space the text does not use.
+    const room = narrow ? Math.max(7.4 / (tan * camera.aspect), 6.4 / (tan * 0.52)) : Math.max(7.4 / tan, 7.9 / (tan * camera.aspect * 0.6));
+    const tower = narrow ? room * 1.25 : room * 1.5;
+    const dist = THREE.MathUtils.lerp(room * now.zoomNow, tower, now.wide);
+    const desk = state.desk >= 0;
+    target.set(now.dx * close, -now.floor * GAP + 1.3 - now.wide * 5.2, desk ? -1.8 * close : 0);
+    const angle = Math.PI / 4 + (reduced ? 0 : pointer.x * 0.12);
+    dir.set(Math.sin(angle), 0.62 - (reduced ? 0 : pointer.y * 0.1), Math.cos(angle)).normalize();
+    camera.position.copy(target).addScaledVector(dir, dist);
+    camera.lookAt(target);
+    const sx = narrow ? 0 : -width * (0.175 + now.left * 0.065);
+    const sy = narrow ? height * (0.22 - now.wide * 0.02) : 0;
+    camera.setViewOffset(width, height, sx, sy, width, height);
+    if (from === null) drag *= 1 - Math.min(1, dt * 1.2);
     renderer.render(scene, camera);
   });
 
   return {
-    setIndex(v) { index = v; },
-    act(id) { machines.find(m => m.id === id)?.act(); },
+    set(next) { state = next; },
+    act(id) { floors.find(f => f.id === id)?.behaviour?.act?.(); },
   };
 }

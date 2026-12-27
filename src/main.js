@@ -5,32 +5,40 @@ import './style.css';
 import Lenis from 'lenis';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const stations = [...document.querySelectorAll('[data-station]')];
-const rail = document.querySelector('.rail');
+const stations = [...document.querySelectorAll('.station')];
+const links = [...document.querySelectorAll('.lift a')];
 const canvas = document.getElementById('world');
-if (!reduced) new Lenis({ autoRaf: true, anchors: true });
+const loader = document.getElementById('loader');
+const lenis = reduced ? null : new Lenis({ autoRaf: true, anchors: true });
 
-let world = null;
-// Text stays readable if 3D is unavailable.
+let world = null, ORDER = [];
+const say = id => text => { const el = document.getElementById(`status-${id}`); if (el) el.textContent = text; };
+const hide = () => loader.classList.add('done');
 import('./world.js')
-  .then(({ createWorld }) => { world = createWorld(canvas, { reduced }); onScroll(); })
-  .catch(() => { canvas.remove(); document.documentElement.classList.add('no-webgl'); });
+  .then(async m => {
+    ORDER = m.ORDER;
+    world = await m.createWorld(canvas, { reduced, say, onProgress: p => (loader.querySelector('i').style.transform = `scaleX(${p})`) });
+    onScroll(); hide();
+  })
+  .catch(err => { console.error(err); canvas.remove(); document.documentElement.classList.add('no-webgl'); hide(); });
 
-// Hold on each station, then travel to the next as its top approaches.
 function onScroll() {
-  const vh = innerHeight;
-  let index = 0;
-  for (let i = 1; i < stations.length; i++) {
-    const top = stations[i].getBoundingClientRect().top;
-    index += Math.min(1, Math.max(0, (vh * 0.9 - top) / (vh * 0.8)));
-  }
-  world?.setIndex(index);
-  const last = stations[stations.length - 1].getBoundingClientRect().bottom;
-  rail.classList.toggle('on', index > 0.6 && last > vh * 0.6);
-  [...rail.children].forEach((a, i) => (i === Math.round(index) - 1 ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  // The current station is the last one whose top has passed the middle of the screen.
+  let current = stations[0];
+  for (const s of stations) if (s.getBoundingClientRect().top <= innerHeight * 0.45) current = s;
+  const d = current.dataset;
+  world?.set({
+    floor: ORDER.indexOf(d.floor),
+    wide: 'hero' in d ? 1 : 0,
+    desk: 'desk' in d ? Number(d.desk) : -1,
+    zoom: 'desk' in d ? 0.82 : 1,
+    left: 'wide' in d ? 1 : 0,
+  });
+  const id = ['lockedin', 'openhealth', 'laneway'].includes(current.id) ? 'bahbeta' : current.id;
+  links.forEach(a => (a.dataset.go === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
 }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 onScroll();
 
-document.querySelectorAll('[data-act]').forEach(btn => btn.addEventListener('click', () => world?.act(btn.dataset.act)));
+document.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => world?.act(b.dataset.act)));

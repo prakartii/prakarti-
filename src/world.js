@@ -20,8 +20,15 @@ export async function createWorld(canvas, { reduced, onProgress, say }) {
   const textures = new THREE.TextureLoader();
   let done = 0;
 
+  // `vite build --mode preview` reads models as base64 JSON, for hosts that refuse .glb files.
+  async function model(id) {
+    if (import.meta.env.MODE !== 'preview') return loader.loadAsync(`./floors/${id}.glb`);
+    const { glb } = await (await fetch(`./floors/${id}.json`)).json();
+    return loader.parseAsync(Uint8Array.from(atob(glb), c => c.charCodeAt(0)).buffer, '');
+  }
+
   async function load(id) {
-    const [gltf, map] = await Promise.all([loader.loadAsync(`./floors/${id}.glb`), textures.loadAsync(`./floors/${id}.webp`)]);
+    const [gltf, map] = await Promise.all([model(id), textures.loadAsync(`./floors/${id}.webp`)]);
     map.flipY = false; map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
     const group = gltf.scene, materials = [], nodes = {};
     const baked = new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide, transparent: true });

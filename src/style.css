@@ -26,7 +26,7 @@ section{min-height:100svh;display:flex;align-items:center;padding:6rem clamp(1re
 .station{min-height:135svh}
 .panel{width:min(29rem,100%);display:grid;gap:.85rem;text-shadow:0 1px 12px var(--ground-2)}
 .kind,.stack,h3 span{color:var(--muted);font-size:.95rem}
-.fact{border-left:3px solid var(--accent);padding-left:.8rem}
+.fact{font-weight:600}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;margin-top:.4rem}
 button,.cta{font:600 1rem var(--body);background:var(--accent);color:var(--ink);border:0;border-radius:6px;padding:.75rem 1.2rem;cursor:pointer;text-decoration:none;text-shadow:none}
 button:hover,.cta:hover{filter:brightness(1.1)}

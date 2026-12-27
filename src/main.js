@@ -55,10 +55,24 @@ if (!reduced) {
     seen.unobserve(e.target);
   }), { threshold: 0.15 });
   document.querySelectorAll('.card,.job').forEach(c => seen.observe(c));
-  gsap.from('.intro > *', { y: 24, opacity: 0, stagger: 0.07, duration: 0.6, ease: 'power3.out', delay: 0.2 });
+  gsap.from('.intro > *', { y: 24, stagger: 0.07, duration: 0.6, ease: 'power3.out', delay: 0.2 });
 }
 
 document.querySelector('[data-copy]').addEventListener('click', async e => {
   const b = e.currentTarget;
   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = 'Copy it from above'; }
 });
+
+const typed = document.querySelector('[data-typed]');
+if (!reduced) {
+  const lines = ['release gates for AI agents', 'survival models on PET/CT radiomics', 'retrieval over knowledge graphs', 'real-time vision pipelines', 'developer tools for agent runs'];
+  let line = 0, n = lines[0].length, step = -1;
+  (function type() {
+    n += step;
+    if (n < 0) { n = 0; step = 1; line = (line + 1) % lines.length; }
+    typed.textContent = lines[line].slice(0, n);
+    let wait = step > 0 ? 55 : 24;
+    if (n >= lines[line].length) { step = -1; wait = 1900; }
+    setTimeout(type, wait);
+  })();
+}

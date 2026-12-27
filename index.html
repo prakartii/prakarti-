@@ -3,124 +3,186 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prakarti Dubey, AI and full-stack developer</title>
-  <meta name="description" content="Prakarti Dubey's portfolio: a 3D building where every floor is a project or internship.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f59c86'/%3E%3C/svg%3E">
+  <title>Prakarti Dubey, software and machine learning</title>
+  <meta name="description" content="Prakarti Dubey's portfolio: projects and internships in a 3D building you can play with.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317213f'/%3E%3C/svg%3E">
 </head>
 <body>
-  <div id="loader" role="status"><p>Building the floors</p><div><i></i></div></div>
+  <div id="loader" role="status"><p>Assembling the building</p><div><i></i></div></div>
   <canvas id="world" aria-hidden="true"></canvas>
-  <header><a class="name" href="#top">Prakarti Dubey</a><nav aria-label="Main"><a href="#trace">Projects</a><a href="#bahbeta">Internships</a><a href="#contact">Contact</a></nav></header>
-  <nav class="lift" aria-label="Floors"><a href="#trace" data-go="trace"><span>TRACE</span></a><a href="#rewind" data-go="rewind"><span>REWIND</span></a><a href="#proofloop" data-go="proofloop"><span>Proofloop</span></a><a href="#traceopt" data-go="traceopt"><span>TraceOpt</span></a><a href="#logrotator" data-go="logrotator"><span>Log Rotator</span></a><a href="#agentgit" data-go="agentgit"><span>AgentGit</span></a><a href="#more" data-go="more"><span>More</span></a><a href="#bahbeta" data-go="bahbeta"><span>Internships</span></a><a href="#about" data-go="about"><span>Skills</span></a><a href="#contact" data-go="contact"><span>Contact</span></a></nav>
+  <header><a class="name" href="#top">Prakarti Dubey</a><nav aria-label="Main"><a href="#trace">Work</a><a href="#bahbeta">Experience</a><a href="#about">Skills</a><a href="#contact">Contact</a></nav></header>
+  <nav class="lift" aria-label="Floors"><a href="#trace" data-go="trace"><span>TRACE</span></a><a href="#rewind" data-go="rewind"><span>REWIND</span></a><a href="#proofloop" data-go="proofloop"><span>Proofloop</span></a><a href="#traceopt" data-go="traceopt"><span>TraceOpt</span></a><a href="#logrotator" data-go="logrotator"><span>Log Rotator</span></a><a href="#agentgit" data-go="agentgit"><span>AgentGit</span></a><a href="#more" data-go="more"><span>Shelf</span></a><a href="#bahbeta" data-go="bahbeta"><span>Bahbeta AI</span></a><a href="#lockedin" data-go="lockedin"><span>LockedIn</span></a><a href="#openhealth" data-go="openhealth"><span>Open Health</span></a><a href="#laneway" data-go="laneway"><span>Laneway</span></a><a href="#about" data-go="about"><span>Skills</span></a><a href="#contact" data-go="contact"><span>Contact</span></a></nav>
   <main id="top">
-    <section class="station hero" id="home" data-floor="roof" data-hero>
+    <section class="station hero side-left" id="home" data-floor="roof" data-side="left" data-hero>
       <div class="intro">
-        <h1>Prakarti<br>Dubey</h1>
-        <p>I build AI and full-stack systems that catch failure early.</p>
-        <div class="actions"><a class="btn" href="#trace">Tour the building</a><a href="https://github.com/prakartii" target="_blank" rel="noopener">GitHub</a></div>
+        <h1><span>Prakarti</span> <em>Dubey</em></h1>
+        <p class="lede">Software and machine learning engineer. I build systems that catch failure early.</p>
+        <dl class="now"><div><dt>Now</dt><dd>ML intern, Bahbeta AI<br>Software developer, LockedIn</dd></div><div><dt>Study</dt><dd>B.Tech CSE, VIT Vellore<br>CGPA 9.01</dd></div></dl>
+        <div class="row"><a class="btn" href="#trace">See the work</a><a class="link" href="https://github.com/prakartii" target="_blank" rel="noopener">GitHub</a><a class="link" href="https://www.linkedin.com/in/prakarti-dubey-838534321" target="_blank" rel="noopener">LinkedIn</a></div>
       </div>
     </section>
-    <section class="station" id="trace" data-floor="trace" data-play style="--tint:var(--mint)">
-      <article class="panel">
-        <p class="tag">Team project, computer vision</p>
+    <section class="station side-left" id="trace" data-floor="trace" data-side="left" >
+      <article class="card sheet">
+        <div class="hazard" aria-hidden="true"></div>
+        <p class="kicker">Computer vision, team project</p>
         <h2>TRACE</h2>
         <p>Warehouse safety that acts before the fall. It spots an unsafe load taking shape and recommends a safer next placement.</p>
-        <ul class="facts"><li>Live React dashboard streamed over WebSockets</li><li>Safe Action Planner that scores alternative placements</li></ul>
-        <ul class="chips"><li>Python</li><li>FastAPI</li><li>YOLOv8</li><li>ByteTrack</li><li>MediaPipe</li><li>NetworkX</li><li>React</li></ul>
-        <div class="actions"><button type="button" data-act="trace">Try an unsafe stack</button><a href="https://github.com/prakartii/TRACE" target="_blank" rel="noopener">View code</a></div>
-        <p class="status" id="status-trace" role="status"></p></article>
+        <div class="toy" data-toy="stack">
+          <div class="bay" aria-hidden="true"><i class="box base"></i><i class="box mid"></i><i class="box top"></i><i class="ghost"></i></div>
+          <label>Slide the top box<input type="range" min="0" max="100" value="50"></label>
+          <p class="verdict" role="status">Stable. The weight sits over the stack.</p>
+          <button type="button" data-drop>Place box</button>
+        </div>
+        <dl class="specs"><div><dt>Detects</dt><dd>YOLOv8, ByteTrack, MediaPipe</dd></div><div><dt>Plans</dt><dd>Safe Action Planner on NetworkX</dd></div><div><dt>Streams</dt><dd>FastAPI and WebSockets to React</dd></div></dl>
+        <a class="link" href="https://github.com/prakartii/TRACE" target="_blank" rel="noopener">View code</a>
+      </article>
     </section>
-    <section class="station" id="rewind" data-floor="rewind" data-play style="--tint:var(--blush)">
-      <article class="panel">
-        <p class="tag">Samsung XR Hackathon, video AI</p>
-        <h2>REWIND</h2>
-        <p>Turns first-person video into a highlight reel of about 15% of the footage, picked to cover the most distinct actions.</p>
-        <ul class="facts"><li>59.7% of oracle action coverage, mAP 0.152</li><li>CPU only, packaged with Docker and GitHub Actions</li></ul>
-        <ul class="chips"><li>FFmpeg</li><li>OpenCV</li><li>ActionFormer</li><li>CLIP</li><li>Docker</li></ul>
-        <div class="actions"><button type="button" data-act="rewind">Roll the camera</button><a href="https://github.com/prakartii/samsung-xr-hackathon" target="_blank" rel="noopener">View code</a></div>
-        <p class="status" id="status-rewind" role="status"></p></article>
+    <section class="station side-bottom" id="rewind" data-floor="rewind" data-side="bottom" >
+      <article class="card film">
+        <div class="film-head">
+          <div><p class="kicker">Samsung XR Hackathon, video AI</p><h2>REWIND</h2></div>
+          <p>Turns first-person video into a highlight reel of about 15% of the footage, picked to cover the most distinct actions. CPU only, packaged with Docker.</p>
+          <dl class="big"><div><dt>59.7%</dt><dd>of oracle action coverage</dd></div><div><dt>0.152</dt><dd>mAP</dd></div></dl>
+        </div>
+        <div class="toy" data-toy="reel">
+          <ol class="strip" aria-label="Forty sample clips"></ol>
+          <div class="row"><button type="button" data-pick="smart">Pick by coverage</button><button type="button" class="alt" data-pick="uniform">Sample evenly</button><p class="verdict" role="status">A toy reel: each colour is a different action. Keep 6 of 40 clips.</p><a class="link" href="https://github.com/prakartii/samsung-xr-hackathon" target="_blank" rel="noopener">View code</a></div>
+        </div>
+      </article>
     </section>
-    <section class="station" id="proofloop" data-floor="proofloop" data-play style="--tint:var(--sky)">
-      <article class="panel">
-        <p class="tag">Team hackathon project, AI reliability</p>
+    <section class="station side-right" id="proofloop" data-floor="proofloop" data-side="right" >
+      <article class="card gate">
+        <p class="kicker">AI reliability, team hackathon project</p>
         <h2>Proofloop</h2>
-        <p>A diagnosed AI agent failure becomes an enforceable rule, and a release gate answers PASS or BLOCKED.</p>
-        <ul class="facts"><li>90 passing pytest tests</li><li>React dashboard over a FastAPI service</li></ul>
-        <ul class="chips"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>React</li></ul>
-        <div class="actions"><button type="button" data-act="proofloop">Add a rule to the gate</button><a href="https://github.com/prakartii/ForgeAI-hack" target="_blank" rel="noopener">View code</a></div>
-        <p class="status" id="status-proofloop" role="status"></p></article>
+        <p>A diagnosed agent failure becomes an enforceable rule, and a release gate answers PASS or BLOCKED.</p>
+        <div class="toy console" data-toy="gate">
+          <pre><span>$ release check build-142</span>
+agent step   send_refund()
+known bug    refund sent twice</pre>
+          <label class="switch"><input type="checkbox"><i></i>Compile the failure into a rule</label>
+          <button type="button" data-run>Run the gate</button>
+          <output class="stamp" role="status">Not run</output>
+        </div>
+        <ul class="ticks"><li>90 passing pytest tests</li><li>FastAPI and SQLite service</li><li>React dashboard</li></ul>
+        <a class="link" href="https://github.com/prakartii/ForgeAI-hack" target="_blank" rel="noopener">View code</a>
+      </article>
     </section>
-    <section class="station" id="traceopt" data-floor="traceopt" data-play style="--tint:var(--butter)">
-      <article class="panel">
-        <p class="tag">Research prototype, compilers</p>
+    <section class="station side-left" id="traceopt" data-floor="traceopt" data-side="left" >
+      <article class="card graph">
+        <p class="kicker">Compilers, research prototype</p>
         <h2>TraceOpt</h2>
         <p>Picks compiler optimizations by what they cost to prove inside a zkVM, not only by speed.</p>
-        <ul class="facts"><li>On 16 unseen cases it halved the padded size once and kept the baseline 15 times</li><li>It never picked a worse variant and missed 3 wins</li></ul>
+        <div class="toy" data-toy="pad">
+          <label>Trace rows <b data-rows></b><input type="range" min="300" max="2000" value="1100"></label>
+          <label class="switch"><input type="checkbox"><i></i>Unroll the loop (about 12% fewer rows)</label>
+          <div class="bars"><div><span>Rows used</span><i data-used></i></div><div><span>Padded size proved</span><i data-pad></i></div></div>
+          <p class="verdict" role="status"></p>
+        </div>
+        <p class="fine">On 16 unseen cases it halved the padded size once, kept the baseline 15 times, never picked a worse variant and missed 3 wins.</p>
         <ul class="chips"><li>C</li><li>LLVM</li><li>Clang</li><li>RISC Zero</li><li>Python</li></ul>
-        <div class="actions"><button type="button" data-act="traceopt">Unroll the loop</button><a href="https://github.com/prakartii/TraceOpt" target="_blank" rel="noopener">View code</a></div>
-        <p class="status" id="status-traceopt" role="status"></p></article>
+        <a class="link" href="https://github.com/prakartii/TraceOpt" target="_blank" rel="noopener">View code</a>
+      </article>
     </section>
-    <section class="station" id="logrotator" data-floor="logrotator" data-play style="--tint:var(--lilac)">
-      <article class="panel">
-        <p class="tag">Systems and LLM tools</p>
+    <section class="station side-right" id="logrotator" data-floor="logrotator" data-side="right" >
+      <article class="card term">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>agent@server: /var/log</span></div>
+        <p class="kicker">Systems and LLM tools</p>
         <h2>Log Rotator Agent</h2>
-        <p>Empties a bloated log without stopping the process writing to it.</p>
-        <ul class="facts"><li>Snapshot, gzip, verify, then truncate in place, keeping the inode</li><li>Takes plain-English requests through LLM function calling</li></ul>
+        <p>Empties a bloated log without stopping the process writing to it: snapshot, gzip, verify, then truncate in place.</p>
+        <div class="toy" data-toy="log">
+          <p class="meter"><span>inode 1048602</span><span data-size></span></p>
+          <pre data-tail aria-label="Simulated log tail"></pre>
+          <div class="row"><button type="button" data-rotate>"rotate the app log"</button><p class="verdict" role="status">Simulation. The writer is running.</p></div>
+        </div>
         <ul class="chips"><li>Python</li><li>Linux system calls</li><li>Claude tool use</li></ul>
-        <div class="actions"><button type="button" data-act="logrotator">Rotate the log</button><a href="https://github.com/prakartii/Log-Rotator-Agent" target="_blank" rel="noopener">View code</a></div>
-        <p class="status" id="status-logrotator" role="status"></p></article>
+        <a class="link" href="https://github.com/prakartii/Log-Rotator-Agent" target="_blank" rel="noopener">View code</a>
+      </article>
     </section>
-    <section class="station" id="agentgit" data-floor="agentgit" data-play style="--tint:var(--peach)">
-      <article class="panel">
-        <p class="tag">Developer tool, AI agents</p>
-        <h2>AgentGit</h2>
-        <p>Version control for agent runs: record every tool call, replay it, fork from any step and diff the histories.</p>
-        <ul class="facts"><li>MCP proxy between the agent and its tools</li><li>Content-addressed storage and a git-style CLI</li></ul>
-        <ul class="chips"><li>Python</li><li>MCP</li><li>SHA-256</li></ul>
-        <div class="actions"><button type="button" data-act="agentgit">Fork the run</button><a href="https://github.com/prakartii/agentgit-version-control-for-agent-runs" target="_blank" rel="noopener">View code</a></div>
-        <p class="status" id="status-agentgit" role="status"></p></article>
+    <section class="station side-bottom" id="agentgit" data-floor="agentgit" data-side="bottom" >
+      <article class="card graphline">
+        <div class="film-head"><div><p class="kicker">Developer tool for AI agents</p><h2>AgentGit</h2></div>
+          <p>Version control for agent runs: record every tool call, replay it, fork from any step and diff the histories. An MCP proxy with content-addressed storage and a git-style CLI.</p><a class="link" href="https://github.com/prakartii/agentgit-version-control-for-agent-runs" target="_blank" rel="noopener">View code</a></div>
+        <div class="toy" data-toy="commits">
+          <svg viewBox="0 0 800 130" role="group" aria-label="Recorded agent run. Pick a step to fork from."></svg>
+          <p class="verdict" role="status">Pick any step to fork the run from there.</p>
+        </div>
+      </article>
     </section>
-    <section class="station" id="more" data-floor="studio" data-wide style="--tint:var(--peach)">
-      <article class="panel"><p class="tag">On the gallery floor</p><h2>More builds</h2><ul class="grid"><li style="--tint:var(--mint)"><a href="https://github.com/prakartii/Algorithmic-Trading-Platform-" target="_blank" rel="noopener">QuantLab</a><span>Backtesting, paper trading and portfolio analytics</span></li><li style="--tint:var(--blush)"><a href="https://github.com/prakartii/Maatri" target="_blank" rel="noopener">Maatri</a><span>Maternal healthcare: risk triage, referrals, QR intake, offline sync</span></li><li style="--tint:var(--sky)"><a href="https://github.com/prakartii/cross-modal-satellite-image-retrieval" target="_blank" rel="noopener">AKSHA</a><span>Earth-observation pipeline for satellite imagery</span></li><li style="--tint:var(--lilac)"><a href="https://github.com/prakartii/ToolSeal" target="_blank" rel="noopener">ToolSeal</a><span>Security gateway for MCP tools. Design and scaffold so far</span></li><li style="--tint:var(--butter)"><a href="https://github.com/prakartii/Sakhi" target="_blank" rel="noopener">Sakhi</a><span>Voice-first AI business companion for women entrepreneurs</span></li><li style="--tint:var(--peach)"><a href="https://github.com/prakartii/Creator-Intelligence-Platform" target="_blank" rel="noopener">INTENT</a><span>Creator intelligence platform</span></li><li style="--tint:var(--blush)"><a href="https://github.com/prakartii/real-time-chat---app" target="_blank" rel="noopener">Real-time chat</a><span>One-to-one chat with React, Node, MongoDB and Socket.io</span></li><li style="--tint:var(--mint)"><a href="https://github.com/prakartii/CitySpell" target="_blank" rel="noopener">CitySpell</a><span>Next.js app with a ward map and sign-in</span></li><li style="--tint:var(--sky)"><a href="https://github.com/prakartii/matriscan-ai" target="_blank" rel="noopener">MatriScan AI</a><span>Python service with automated tests</span></li></ul></article>
+    <section class="station side-left" id="more" data-floor="studio" data-side="left" >
+      <article class="card shelf">
+        <p class="kicker">Also built</p>
+        <h2>The shelf</h2>
+        <p>Pull a volume to see what is inside.</p>
+        <div class="toy" data-toy="shelf"><ul class="spines"><li style="--c:#1f3a5f;--h:92"><button type="button" aria-pressed="false" data-url="https://github.com/prakartii/Algorithmic-Trading-Platform-" data-note="Backtesting with VectorBT, paper trading through Alpaca, portfolio analytics in React.">QuantLab</button></li><li style="--c:#8c2f4b;--h:100"><button type="button" aria-pressed="false" data-url="https://github.com/prakartii/Maatri" data-note="Maternal healthcare platform: risk triage, referrals, QR intake and offline sync.">Maatri</button></li><li style="--c:#1d6b63;--h:86"><button type="button" aria-pressed="false" data-url="https://github.com/prakartii/cross-modal-satellite-image-retrieval" data-note="Earth-observation pipeline for cross-modal satellite image retrieval.">AKSHA</button></li><li style="--c:#4b3f8f;--h:96"><button type="button" aria-pressed="false" data-url="https://github.com/prakartii/ToolSeal" data-note="Security gateway for MCP agent tools. Design and scaffold so far.">ToolSeal</button></li><li style="--c:#a35a1f;--h:82"><button type="button" aria-pressed="false" data-url="https://github.com/prakartii/Sakhi" data-note="Voice-first AI business companion for women entrepreneurs.">Sakhi</button></li><li style="--c:#2d5a2d;--h:90"><button type="button" aria-pressed="false" data-url="https://github.com/prakartii/Creator-Intelligence-Platform" data-note="Creator intelligence platform.">INTENT</button></li><li style="--c:#5b2a6b;--h:98"><button type="button" aria-pressed="false" data-url="https://github.com/prakartii/real-time-chat---app" data-note="One-to-one chat with React, Node, MongoDB and Socket.io.">Real-time chat</button></li><li style="--c:#2b4a9b;--h:84"><button type="button" aria-pressed="false" data-url="https://github.com/prakartii/CitySpell" data-note="Next.js app with a ward map and sign-in.">CitySpell</button></li><li style="--c:#6b4a2b;--h:94"><button type="button" aria-pressed="false" data-url="https://github.com/prakartii/matriscan-ai" data-note="Python service with automated tests.">MatriScan AI</button></li></ul>
+          <div class="pulled" role="status"><h3></h3><p></p><a target="_blank" rel="noopener">View code</a></div></div>
+      </article>
     </section>
-    <section class="station" id="bahbeta" data-floor="office" data-desk="0" style="--tint:var(--blush)">
-      <article class="panel">
-        <p class="tag">Nov 2026 to now</p>
+    <section class="station side-left" id="bahbeta" data-floor="office" data-side="left" data-desk="0">
+      <article class="card chart">
+        <p class="kicker">Experience, Nov 2026 to now</p>
         <h2>Bahbeta AI</h2>
         <p class="role">Machine learning intern</p>
-        <ul class="facts"><li>Multimodal pipeline for metastatic prostate cancer: PSA50 response, time on treatment, rPFS</li><li>PyRadiomics features with survival models, checked by ROC-AUC and C-index</li><li>SHAP explainability and uncertainty-aware forecasting</li></ul>
-        <ul class="chips"><li>Python</li><li>Scikit-learn</li><li>Cox models</li><li>PET/CT radiomics</li></ul></article>
+        <div class="toy" data-toy="survival">
+          <svg viewBox="0 0 320 150" role="img" aria-label="Two illustrative survival curves"></svg>
+          <p class="verdict">Move across the chart. Illustrative curves, not patient data.</p>
+        </div>
+        <ul class="ticks"><li>Multimodal prognosis for metastatic prostate cancer: PSA50, time on treatment, rPFS</li><li>PyRadiomics features from PET/CT with Cox survival models</li><li>Checked with ROC-AUC and C-index, explained with SHAP</li></ul>
+      </article>
     </section>
-    <section class="station" id="lockedin" data-floor="office" data-desk="1" style="--tint:var(--lilac)">
-      <article class="panel">
-        <p class="tag">Oct 2026 to now</p>
+    <section class="station side-right" id="lockedin" data-floor="office" data-side="right" data-desk="1">
+      <article class="card phone">
+        <p class="kicker">Experience, Oct 2026 to now</p>
         <h2>LockedIn</h2>
         <p class="role">Software developer</p>
-        <ul class="facts"><li>Bagel, an AI sales agent for real estate: a setup flow where code checks every price against its source line</li><li>Razorpay subscriptions, webhooks and payment verification</li><li>Judge0 coding challenges with grading harnesses and browser workers</li></ul>
-        <ul class="chips"><li>Django</li><li>Pyodide</li><li>Razorpay</li><li>Judge0</li><li>CI/CD</li></ul></article>
+        <p>Building Bagel, an AI sales agent for real estate teams where code checks every price against its source. Also Razorpay billing and Judge0 coding challenges.</p>
+        <div class="toy" data-toy="chat">
+          <div class="screen" aria-live="polite"><p class="them">Ask me about the sample listing.</p></div>
+          <div class="row"><button type="button" data-q="0">2BHK price?</button><button type="button" data-q="1">Parking cost?</button><button type="button" data-q="2">Any discount?</button></div>
+          <p class="fine">Illustration with a made-up price sheet.</p>
+        </div>
+      </article>
     </section>
-    <section class="station" id="openhealth" data-floor="office" data-desk="2" style="--tint:var(--sky)">
-      <article class="panel">
-        <p class="tag">Jul to Oct 2026</p>
+    <section class="station side-left" id="openhealth" data-floor="office" data-side="left" data-desk="2">
+      <article class="card atlas">
+        <p class="kicker">Experience, Jul to Oct 2026</p>
         <h2>Open Health Agents</h2>
         <p class="role">AI engineering intern</p>
-        <ul class="facts"><li>Data processing and retrieval infrastructure for AI-RxOS, a biomedical knowledge-graph platform</li><li>Containerised services with tenant-isolated data access</li></ul>
-        <ul class="chips"><li>Python</li><li>FastAPI</li><li>Go</li><li>Neo4j</li><li>PostgreSQL</li><li>OpenSearch</li></ul></article>
+        <p>Data processing and retrieval infrastructure for AI-RxOS, a biomedical knowledge graph.</p>
+        <div class="toy" data-toy="kg"><svg viewBox="0 0 340 190" role="img" aria-label="Draggable sample knowledge graph"></svg><p class="verdict">Drag a node. A sample graph, not platform data.</p></div>
+        <ul class="chips"><li>Python</li><li>FastAPI</li><li>Go</li><li>Neo4j</li><li>PostgreSQL</li><li>OpenSearch</li></ul>
+      </article>
     </section>
-    <section class="station" id="laneway" data-floor="office" data-desk="3" style="--tint:var(--butter)">
-      <article class="panel">
-        <p class="tag">Jul to Oct 2026</p>
+    <section class="station side-right" id="laneway" data-floor="office" data-side="right" data-desk="3">
+      <article class="card browser">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>vayo / community</span></div>
+        <p class="kicker">Experience, Jul to Oct 2026</p>
         <h2>Laneway</h2>
         <p class="role">Full-stack developer intern</p>
-        <ul class="facts"><li>Features for VAYO, a production community platform</li><li>Reusable React and Next.js components and REST integration</li><li>Refactoring, UI fixes and code reviews</li></ul>
-        <ul class="chips"><li>React</li><li>Next.js</li><li>REST APIs</li><li>Git</li></ul></article>
+        <p>Features for VAYO, a production community platform: reusable React and Next.js components, REST integration, refactoring and code review.</p>
+        <div class="toy" data-toy="blocks">
+          <ul><li class="b1">Nav bar</li><li class="b2">Event card</li><li class="b3">Member list</li><li class="b4">Post composer</li></ul>
+          <p class="fine">Tap a component to move it up the page.</p>
+        </div>
+      </article>
     </section>
-    <section class="station" id="about" data-floor="studio"  style="--tint:var(--mint)">
-      <article class="panel"><p class="tag">Background</p><h2>Skills and study</h2><p>B.Tech CSE at VIT Vellore, 2024 to 2028. CGPA 9.01.</p><h3>Languages</h3><ul class="chips"><li>Java</li><li>C++</li><li>Python</li><li>C</li><li>Go</li><li>SQL</li><li>JavaScript</li><li>TypeScript</li><li>Bash</li></ul><h3>Web</h3><ul class="chips"><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>REST APIs</li><li>FastAPI</li><li>Django</li><li>Node.js</li></ul><h3>AI and ML</h3><ul class="chips"><li>PyTorch</li><li>Scikit-learn</li><li>LLMs</li><li>RAG</li><li>LangGraph</li><li>LangChain</li></ul><h3>Data</h3><ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>MongoDB</li><li>Redis</li><li>Neo4j</li><li>OpenSearch</li></ul><h3>Engineering</h3><ul class="chips"><li>Docker</li><li>Kubernetes</li><li>GCP</li><li>CI/CD</li><li>Linux</li><li>Automated testing</li></ul><ul class="facts"><li>SheFi Season 17 Scholar</li><li>Top 50 finalist at SheBuilds, 700+ teams</li><li>Grand finalist, Girlathon 2026</li></ul></article>
+    <section class="station side-full" id="about" data-floor="studio" data-side="full" >
+      <article class="card table">
+        <div class="film-head"><div><p class="kicker">Background</p><h2>Skills and study</h2></div>
+          <p>B.Tech in Computer Science, VIT Vellore, 2024 to 2028. CGPA 9.01.</p></div>
+        <div class="toy" data-toy="table"><ul class="elements"><li><button type="button" class="el l" data-use="Python: TRACE, TraceOpt, AgentGit, Log Rotator, Bahbeta AI, Open Health"><b>Py</b><span>Python</span></button></li><li><button type="button" class="el l" data-use="TypeScript: Web projects"><b>Ts</b><span>TypeScript</span></button></li><li><button type="button" class="el l" data-use="JavaScript: Laneway, Real-time chat"><b>Js</b><span>JavaScript</span></button></li><li><button type="button" class="el l" data-use="C: TraceOpt"><b>C</b><span>C</span></button></li><li><button type="button" class="el l" data-use="C++: Coursework and DSA"><b>C+</b><span>C++</span></button></li><li><button type="button" class="el l" data-use="Java: Coursework and DSA"><b>Jv</b><span>Java</span></button></li><li><button type="button" class="el l" data-use="Go: Open Health"><b>Go</b><span>Go</span></button></li><li><button type="button" class="el l" data-use="SQL: Open Health, Proofloop"><b>Sq</b><span>SQL</span></button></li><li><button type="button" class="el w" data-use="React: TRACE, Proofloop, Laneway, QuantLab"><b>Re</b><span>React</span></button></li><li><button type="button" class="el w" data-use="Next.js: Laneway, CitySpell"><b>Nx</b><span>Next.js</span></button></li><li><button type="button" class="el w" data-use="FastAPI: TRACE, Proofloop, Open Health"><b>Fa</b><span>FastAPI</span></button></li><li><button type="button" class="el w" data-use="Django: LockedIn"><b>Dj</b><span>Django</span></button></li><li><button type="button" class="el w" data-use="Node.js: Real-time chat"><b>No</b><span>Node.js</span></button></li><li><button type="button" class="el w" data-use="Tailwind: Web projects"><b>Tw</b><span>Tailwind</span></button></li><li><button type="button" class="el m" data-use="PyTorch: Machine learning work"><b>Pt</b><span>PyTorch</span></button></li><li><button type="button" class="el m" data-use="Scikit-learn: Bahbeta AI"><b>Sk</b><span>Scikit-learn</span></button></li><li><button type="button" class="el m" data-use="LangGraph: LLM projects"><b>Lg</b><span>LangGraph</span></button></li><li><button type="button" class="el m" data-use="RAG: LLM projects"><b>Rg</b><span>RAG</span></button></li><li><button type="button" class="el m" data-use="OpenCV: REWIND"><b>Cv</b><span>OpenCV</span></button></li><li><button type="button" class="el m" data-use="LLVM: TraceOpt"><b>Ll</b><span>LLVM</span></button></li><li><button type="button" class="el d" data-use="PostgreSQL: Open Health"><b>Pg</b><span>PostgreSQL</span></button></li><li><button type="button" class="el d" data-use="Neo4j: Open Health"><b>N4</b><span>Neo4j</span></button></li><li><button type="button" class="el d" data-use="OpenSearch: Open Health"><b>Os</b><span>OpenSearch</span></button></li><li><button type="button" class="el d" data-use="MongoDB: Real-time chat"><b>Mg</b><span>MongoDB</span></button></li><li><button type="button" class="el d" data-use="Redis: Systems work"><b>Rd</b><span>Redis</span></button></li><li><button type="button" class="el d" data-use="SQLite: Proofloop"><b>Sl</b><span>SQLite</span></button></li><li><button type="button" class="el e" data-use="Docker: REWIND, Open Health"><b>Dk</b><span>Docker</span></button></li><li><button type="button" class="el e" data-use="Kubernetes: Infrastructure"><b>K8</b><span>Kubernetes</span></button></li><li><button type="button" class="el e" data-use="GCP: Cloud deployment"><b>Gc</b><span>GCP</span></button></li><li><button type="button" class="el e" data-use="CI/CD: LockedIn, REWIND"><b>Ci</b><span>CI/CD</span></button></li><li><button type="button" class="el e" data-use="Linux: Log Rotator"><b>Lx</b><span>Linux</span></button></li></ul><p class="verdict" role="status">Point at an element to see where it is used.</p></div>
+        <ul class="honours"><li>SheFi Season 17 Scholar</li><li>Top 50 finalist at SheBuilds, 700+ teams</li><li>Grand finalist, Girlathon 2026</li></ul>
+      </article>
     </section>
-    <section class="station" id="contact" data-floor="roof"  style="--tint:var(--blush)">
-      <article class="panel"><p class="tag">Back on the roof</p><h2>Say hi</h2><p>I’m glad to talk about internships and interesting problems.</p>
-        <div class="actions"><a class="btn" href="mailto:prakarti.dubey2006@gmail.com">Email me</a><a href="https://github.com/prakartii" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/prakarti-dubey-838534321" target="_blank" rel="noopener">LinkedIn</a></div><p class="small">prakarti.dubey2006@gmail.com</p></article>
+    <section class="station side-left" id="contact" data-floor="roof" data-side="left" >
+      <article class="card post">
+        <div class="stampmark" aria-hidden="true">VELLORE<br>INDIA</div>
+        <p class="kicker">Contact</p>
+        <h2>Let’s work together</h2>
+        <p>I am looking for software and machine learning internships.</p>
+        <p class="mail">prakarti.dubey2006@gmail.com</p>
+        <div class="row"><a class="btn" href="mailto:prakarti.dubey2006@gmail.com">Write to me</a><button type="button" class="alt" data-copy="prakarti.dubey2006@gmail.com">Copy address</button></div>
+        <div class="row"><a class="link" href="https://github.com/prakartii" target="_blank" rel="noopener">GitHub</a><a class="link" href="https://www.linkedin.com/in/prakarti-dubey-838534321" target="_blank" rel="noopener">LinkedIn</a></div>
+      </article>
     </section>
   </main>
   <script type="module" src="./src/main.js"></script>

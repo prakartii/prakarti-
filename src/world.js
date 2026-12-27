@@ -46,8 +46,16 @@ export async function createWorld(canvas, { reduced, onProgress, say }) {
   const floors = await Promise.all(ORDER.map(load));
 
   let width = 1, height = 1, drag = 0, spin = 0, from = null, moved = 0;
-  let state = { floor: 0, wide: 1, desk: -1, zoom: 1, left: 0 };
-  const now = { ...state, dx: 0, zoomNow: 1 };
+  let state = { floor: 0, wide: 1, desk: -1, zoom: 1, side: 'left' };
+  const now = { floor: 0, wide: 1, dx: 0, zoomNow: 1, ox: -0.175, oy: 0 };
+  let bounce = 0;
+
+  // Small paper-like confetti drifting around the floor in view.
+  const COUNT = 48, confetti = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.025, 0.11), new THREE.MeshBasicMaterial(), COUNT);
+  const colours = ['#2b44d0', '#f2a93b', '#c2415d', '#4fb894', '#9a86d8'].map(c => new THREE.Color(c));
+  const bits = Array.from({ length: COUNT }, (_, i) => { confetti.setColorAt(i, colours[i % 5]); return { r: 7.5 + Math.random() * 5, a: Math.random() * 6.28, y: Math.random() * 12, v: 0.1 + Math.random() * 0.3, s: 0.5 + Math.random() }; });
+  confetti.frustumCulled = false; scene.add(confetti);
+  const dummy = new THREE.Object3D();
   const pointer = new THREE.Vector2();
   const resize = () => { width = canvas.clientWidth; height = canvas.clientHeight; renderer.setSize(width, height, false); camera.aspect = width / height; };
   addEventListener('resize', resize); resize();
@@ -58,18 +66,19 @@ export async function createWorld(canvas, { reduced, onProgress, say }) {
   canvas.addEventListener('pointerdown', e => { from = e.clientX; moved = 0; });
   addEventListener('pointercancel', () => (from = null));
   addEventListener('pointerup', () => {
-    if (from !== null && moved < 6 && now.wide < 0.3) floors[Math.round(now.floor)]?.behaviour?.act?.();
+    if (from !== null && moved < 6 && now.wide < 0.3) play(floors[Math.round(now.floor)]?.id);
     from = null;
   });
 
   const target = new THREE.Vector3(), dir = new THREE.Vector3();
+  const play = id => { bounce = 1; floors.find(f => f.id === id)?.behaviour?.act?.(); };
   const timer = new THREE.Timer(); timer.connect(document);
   const tan = Math.tan(THREE.MathUtils.degToRad(11));
   renderer.setAnimationLoop(() => {
     timer.update();
     const dt = Math.min(timer.getDelta(), 0.05), t = timer.getElapsed();
     const k = reduced ? 1 : Math.min(1, dt * 4.5);
-    for (const key of ['floor', 'wide', 'left']) now[key] += (state[key] - now[key]) * k;
+    for (const key of ['floor', 'wide']) now[key] += (state[key] - now[key]) * k;
     const deskX = state.desk < 0 ? 0 : [-1.5, -0.6, 0.4, 1.2][state.desk];
     now.dx += (deskX - now.dx) * k;
     now.zoomNow += (state.zoom - now.zoomNow) * k;
@@ -77,7 +86,8 @@ export async function createWorld(canvas, { reduced, onProgress, say }) {
     const narrow = width <= 900, close = 1 - now.wide;
     floors.forEach((f, j) => {
       const above = ease(now.floor - j) * close, below = ease(j - now.floor) * close;
-      f.group.position.y = -j * GAP + above * 16 - below * 7;
+      const here = Math.max(0, 1 - Math.abs(j - now.floor) * 2) * close;
+      f.group.position.y = -j * GAP + above * 16 - below * 7 + (reduced ? 0 : Math.sin(t * 0.9 + j) * 0.07 + Math.sin(bounce * 14) * bounce * 0.5 * here);
       const alpha = 1 - ease((now.floor - j) * 1.35) * close;
       const under = 1 - ease((j - now.floor) * 1.1) * close;
       const o = Math.min(alpha, under);
@@ -90,23 +100,35 @@ export async function createWorld(canvas, { reduced, onProgress, say }) {
 
     // Fit a 14.5 x 11 room into the space the text does not use.
     const room = narrow ? Math.max(7.4 / (tan * camera.aspect), 6.4 / (tan * 0.52)) : Math.max(7.4 / tan, 7.9 / (tan * camera.aspect * 0.6));
+    const fit = !narrow && state.side === 'bottom' ? 1.3 : 1;
     const tower = narrow ? room * 1.25 : room * 1.5;
-    const dist = THREE.MathUtils.lerp(room * now.zoomNow, tower, now.wide);
+    const dist = THREE.MathUtils.lerp(room * now.zoomNow * fit, tower, now.wide);
     const desk = state.desk >= 0;
     target.set(now.dx * close, -now.floor * GAP + 1.3 - now.wide * 5.2, desk ? -1.8 * close : 0);
     const angle = Math.PI / 4 + (reduced ? 0 : pointer.x * 0.12);
     dir.set(Math.sin(angle), 0.62 - (reduced ? 0 : pointer.y * 0.1), Math.cos(angle)).normalize();
     camera.position.copy(target).addScaledVector(dir, dist);
     camera.lookAt(target);
-    const sx = narrow ? 0 : -width * (0.175 + now.left * 0.065);
-    const sy = narrow ? height * (0.22 - now.wide * 0.02) : 0;
-    camera.setViewOffset(width, height, sx, sy, width, height);
+    // Move the room away from whichever side the card is on.
+    const ox = narrow ? 0 : { left: -0.175, right: 0.19, bottom: 0, full: 0 }[state.side];
+    const oy = narrow ? 0.22 - now.wide * 0.02 : { bottom: 0.2, full: 0 }[state.side] ?? 0;
+    now.ox += (ox - now.ox) * k; now.oy += (oy - now.oy) * k;
+    camera.setViewOffset(width, height, width * now.ox, height * now.oy, width, height);
+    bounce = Math.max(0, bounce - dt * 1.3);
+    const cy = -now.floor * GAP;
+    bits.forEach((b, i) => {
+      const fall = (((b.y - (reduced ? 0 : t * b.v)) % 12) + 12) % 12;
+      dummy.position.set(Math.cos(b.a + (reduced ? 0 : t * 0.04)) * b.r, cy - 3 + fall, Math.sin(b.a + (reduced ? 0 : t * 0.04)) * b.r - 3);
+      dummy.rotation.set(t * b.v * 3 + i, t * b.v * 2, i);
+      dummy.scale.setScalar(b.s); dummy.updateMatrix(); confetti.setMatrixAt(i, dummy.matrix);
+    });
+    confetti.instanceMatrix.needsUpdate = true;
     if (from === null) drag *= 1 - Math.min(1, dt * 1.2);
     renderer.render(scene, camera);
   });
 
   return {
     set(next) { state = next; },
-    act(id) { floors.find(f => f.id === id)?.behaviour?.act?.(); },
+    act(id) { play(id); },
   };
 }

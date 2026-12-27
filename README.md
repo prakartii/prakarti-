@@ -1,6 +1,6 @@
 # Prakarti Dubey, portfolio
 
-A pastel 3D building where each floor is a project or an internship. Models are written in Blender Python (`blender/`), lit and baked in Cycles, and shown with Three.js. Scroll motion uses Lenis, and interactions use GSAP.
+A pastel 3D building where each floor is a project or an internship. Models are written in Blender Python (`blender/`), lit and baked in Cycles, and shown with Three.js. Scroll motion uses Lenis, animation uses GSAP, and every project has a small interactive demo (`src/toys.js`) with made-up sample data.
 
 ```sh
 npm install

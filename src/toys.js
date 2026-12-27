@@ -95,40 +95,28 @@ const toys = {
     const root = $(el, 'svg'), out = $(el, '.verdict');
     const names = ['plan', 'search', 'read_file', 'edit', 'test'];
     const x = i => 70 + i * 165;
-    svg(root, 'path', { d: `M${x(0)} 36H${x(4)}`, stroke: '#131a35', 'stroke-width': 4 });
+    svg(root, 'path', { d: `M${x(0)} 36H${x(4)}`, stroke: '#9aa2af', 'stroke-width': 3 });
     const branch = svg(root, 'g');
     names.forEach((name, i) => {
       const g = svg(root, 'g', { tabindex: 0, role: 'button', 'aria-label': `Fork from step ${i + 1}, ${name}` });
-      svg(g, 'circle', { cx: x(i), cy: 36, r: 13, fill: '#fbfaf7', stroke: '#131a35', 'stroke-width': 4 });
+      svg(g, 'circle', { cx: x(i), cy: 36, r: 13, fill: '#15181d', stroke: '#9aa2af', 'stroke-width': 4 });
       svg(g, 'text', { x: x(i), y: 14, 'text-anchor': 'middle' }, name);
       const fork = () => {
         act('agentgit');
         branch.replaceChildren();
         const end = Math.min(x(4), x(i) + 260);
         const d = i === 4 ? `M${x(4)} 36C${x(4)} 100 ${x(4) - 60} 100 ${x(4) - 120} 100` : `M${x(i)} 36C${x(i) + 60} 36 ${x(i) + 40} 100 ${x(i) + 110} 100H${end}`;
-        const path = svg(branch, 'path', { d, fill: 'none', stroke: '#d9632f', 'stroke-width': 4 });
+        const path = svg(branch, 'path', { d, fill: 'none', stroke: '#b4f461', 'stroke-width': 4 });
         const len = path.getTotalLength();
         gsap.fromTo(path, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.6 });
         const tip = i === 4 ? x(4) - 120 : end;
-        gsap.from(svg(branch, 'circle', { cx: tip, cy: 100, r: 11, fill: '#d9632f' }), { attr: { r: 0 }, delay: 0.55, ease: 'back.out(3)' });
+        gsap.from(svg(branch, 'circle', { cx: tip, cy: 100, r: 11, fill: '#b4f461' }), { attr: { r: 0 }, delay: 0.55, ease: 'back.out(3)' });
         svg(branch, 'text', { x: tip, y: 126, 'text-anchor': 'middle' }, 'new result');
         out.textContent = `Forked at step ${i + 1} (${name}). Steps 1 to ${i + 1} replay from the recording.`;
       };
       g.addEventListener('click', fork);
       g.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), fork()));
     });
-  },
-  shelf(el) {
-    const books = [...el.querySelectorAll('.spines button')], note = $(el, '.pulled');
-    const pull = b => {
-      books.forEach(o => o.setAttribute('aria-pressed', o === b));
-      $(note, 'h3').textContent = b.textContent;
-      $(note, 'p').textContent = b.dataset.note;
-      $(note, 'a').href = b.dataset.url;
-      gsap.fromTo(note, { x: -18, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35 });
-    };
-    books.forEach(b => b.addEventListener('click', () => pull(b)));
-    pull(books[0]);
   },
   survival(el) {
     const root = $(el, 'svg');
@@ -177,21 +165,6 @@ const toys = {
     const drop = () => { if (held) gsap.to(held, { ...held.home, duration: 1.1, ease: 'elastic.out(1,0.35)', onUpdate: draw }); held = null; };
     root.addEventListener('pointerup', drop); root.addEventListener('pointercancel', drop);
     draw();
-  },
-  blocks(el) {
-    const list = $(el, 'ul');
-    list.addEventListener('click', e => {
-      const li = e.target.closest('li');
-      if (!li) return;
-      const all = [...list.children], before = all.map(n => n.getBoundingClientRect());
-      list.prepend(li);
-      all.forEach((n, i) => { const now = n.getBoundingClientRect(); gsap.fromTo(n, { x: before[i].x - now.x, y: before[i].y - now.y }, { x: 0, y: 0, duration: 0.5, ease: 'back.out(1.6)' }); });
-    });
-    list.querySelectorAll('li').forEach(li => { li.tabIndex = 0; li.setAttribute('role', 'button'); li.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), li.click())); });
-  },
-  table(el) {
-    const out = $(el, '.verdict');
-    el.querySelectorAll('.el').forEach(b => ['pointerenter', 'focus', 'click'].forEach(ev => b.addEventListener(ev, () => (out.textContent = b.dataset.use))));
   },
 };
 

@@ -76,3 +76,11 @@ if (!reduced) {
     setTimeout(type, wait);
   })();
 }
+
+// show the reel already picked, so the six chosen clips are lit when it scrolls into view
+const reel = document.querySelector('[data-toy=reel]');
+new IntersectionObserver(([e], seen) => {
+  if (!e.isIntersecting) return;
+  reel.querySelector('[data-pick=smart]').click();
+  seen.disconnect();
+}, { threshold: 0.6 }).observe(reel);

@@ -86,6 +86,27 @@ label{display:grid;gap:.2rem;font-weight:600;font-size:.88rem}
 .flow{display:flex;flex-wrap:wrap;gap:.3rem 0;font:500 .72rem var(--mono);background:var(--night);color:#8fd3ff;border-radius:8px;padding:.55rem .7rem}
 .flow li:not(:last-child)::after{content:"→";color:#f2a93b;padding-inline:.45rem}
 
+/* REWIND: film */
+.film{background:var(--grain),var(--night);color:var(--paper);gap:.7rem;padding-block:1.9rem 1.3rem}
+.film .kicker{color:var(--amber)}
+.film-head{display:grid;grid-template-columns:auto 1fr auto;gap:1.6rem;align-items:center;font-size:.9rem}
+.big dt{font:600 1.7rem var(--display);color:var(--amber)}.big dd{font-size:.76rem}
+.strip{display:grid;grid-template-columns:repeat(40,1fr);gap:2px;height:52px;margin-bottom:.6rem}
+.strip li{background:var(--c);opacity:.38;border-radius:2px;transition:opacity .25s,transform .25s}
+.strip li.on{opacity:1;transform:scaleY(1.18);outline:2px solid var(--paper)}
+.film .link{margin-left:auto}
+
+.side-bottom .card.wide{width:min(64rem,100%);gap:.6rem;padding-block:1.5rem 1rem;overflow:hidden}
+.card.film{padding-bottom:0}
+.film>.tape:last-child{margin:.2rem -1.5rem 0}
+.film .repo{color:#aab2cf;border-color:#2c355c}.film .repo a{color:var(--amber)}
+.film .kind{color:#aab2cf;margin-top:.1rem}
+.film .summary{font-size:.95rem}
+.film .flow{background:#090d1d}
+.film .strip{margin-block:.3rem .7rem;height:46px}
+.graphline .film-head{grid-template-columns:auto 1fr}
+.graphline .summary{font-size:.95rem}
+
 /* homepage */
 .hero{position:relative;padding-bottom:6.5rem}
 .intro{max-width:37rem;gap:1rem}
@@ -264,3 +285,11 @@ pre b{color:var(--code-k);font-weight:500}pre i{color:var(--code-s);font-style:n
   .hero .intro{max-width:29rem;background:rgb(251 250 247/.93);border-radius:16px;padding:1.1rem 1.2rem}
   .hero .about{display:none}
 }
+
+@media (max-width:900px){
+  .side-bottom .card.wide{width:100%;padding-inline:1.1rem}
+  .film>.tape:last-child{margin-inline:-1.1rem}
+  .graphline .film-head{grid-template-columns:1fr}
+}
+@media (min-width:901px) and (max-height:900px){ .hero h1{font-size:min(7.6vw,13vh)} .about{font-size:.95rem} }
+@media (max-width:900px){ .card.wide .film-head{grid-template-columns:minmax(0,1fr);gap:.6rem} }

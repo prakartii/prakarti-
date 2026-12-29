@@ -2,10 +2,10 @@
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const text = (el, s) => el.querySelector(s)?.textContent.trim() ?? '';
 
-// One shell, used twice: on the homepage and in the pop-up opened with the backtick key.
-function shell(root, close) {
-  const out = root.querySelector('.term-out');
-  const input = root.querySelector('input');
+export function initTerminal({ lenis } = {}) {
+  const dialog = document.getElementById('term');
+  const out = dialog.querySelector('.term-out');
+  const input = dialog.querySelector('input');
   const past = [];
   let at = 0;
 
@@ -26,7 +26,7 @@ function shell(root, close) {
   }
 
   function go(id) {
-    close?.();
+    dialog.close();
     document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
   }
 
@@ -49,7 +49,7 @@ function shell(root, close) {
       go(arg === 'experience' ? 'sec-experience' : arg);
     }],
     clear: ['empty the screen', () => out.replaceChildren()],
-    ...(close && { exit: ['close the terminal', close] }),
+    exit: ['close the terminal', () => dialog.close()],
   };
 
   function run(line) {
@@ -63,7 +63,7 @@ function shell(root, close) {
     if (echo.isConnected) out.scrollTop = echo.offsetTop - out.offsetTop;
   }
 
-  root.querySelector('form').addEventListener('submit', e => { e.preventDefault(); run(input.value); input.value = ''; });
+  dialog.querySelector('form').addEventListener('submit', e => { e.preventDefault(); run(input.value); input.value = ''; });
   input.addEventListener('keydown', e => {
     if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       e.preventDefault();
@@ -76,14 +76,7 @@ function shell(root, close) {
       if (hit) { e.preventDefault(); input.value = arg === undefined ? hit : `${name} ${hit}`; }
     }
   });
-  $$('[data-run-cmd]', root).forEach(b => b.addEventListener('click', () => run(b.dataset.runCmd)));
-  return { input };
-}
-
-export function initTerminal({ lenis } = {}) {
-  const dialog = document.getElementById('term');
-  const popup = shell(dialog, () => dialog.close());
-  shell(document.getElementById('shell'));
+  $$('[data-run-cmd]', dialog).forEach(b => b.addEventListener('click', () => run(b.dataset.runCmd)));
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => { lenis?.start(); document.documentElement.classList.remove('term-open'); });
@@ -93,7 +86,7 @@ export function initTerminal({ lenis } = {}) {
     lenis?.stop();
     document.documentElement.classList.add('term-open');
     dialog.showModal();
-    popup.input.focus();
+    input.focus();
   }
   $$('[data-term]').forEach(b => b.addEventListener('click', open));
   addEventListener('keydown', e => {

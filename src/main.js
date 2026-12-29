@@ -9,6 +9,7 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { initToys } from './toys.js';
 import { initTerminal } from './terminal.js';
+import { initAgent } from './agent.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stations = [...document.querySelectorAll('.station')];
@@ -19,8 +20,10 @@ const lenis = reduced ? null : new Lenis({ autoRaf: true, anchors: true });
 let world = null, ORDER = [];
 initToys({ act: id => world?.act(id) });
 initTerminal({ lenis });
+initAgent({ reduced });
 
 const hide = () => loader.classList.add('done');
+hide(); // the homepage needs no 3D; the scenes further down load behind it
 import('./world.js')
   .then(async m => {
     ORDER = m.ORDER;
@@ -33,6 +36,7 @@ function onScroll() {
   let current = stations[0];
   for (const s of stations) if (s.getBoundingClientRect().top <= innerHeight * 0.45) current = s;
   const d = current.dataset;
+  canvas.classList.toggle('away', 'hero' in d); // the homepage has the agent console instead of the building
   world?.set({
     floor: ORDER.indexOf(d.floor),
     wide: 'hero' in d ? 1 : 0,
@@ -67,7 +71,7 @@ if (!reduced) {
   (function type() {
     n += step;
     if (n < 0) { n = 0; step = 1; line = (line + 1) % lines.length; }
-    typed.placeholder = `building ${lines[line].slice(0, n)}`;
+    typed.textContent = lines[line].slice(0, n);
     let wait = step > 0 ? 55 : 24;
     if (n >= lines[line].length) { step = -1; wait = 1900; }
     setTimeout(type, wait);

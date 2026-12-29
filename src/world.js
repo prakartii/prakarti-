@@ -1,10 +1,10 @@
-// The building: eight baked floors, stacked. Scrolling lifts upper floors away.
+// The building: three baked floors, stacked. Scrolling lifts upper floors away.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { behaviours } from './behaviours.js';
 
-export const ORDER = ['roof', 'office', 'trace', 'rewind', 'proofloop', 'traceopt', 'logrotator', 'agentgit'];
+export const ORDER = ['roof', 'trace', 'rewind'];
 const GAP = 5.3;
 const TEXT = { ink: '#4a3d5c', white: '#ffffff', coral: '#ef8a72' };
 // Wall-top corner cap, tinted like each room's trim.

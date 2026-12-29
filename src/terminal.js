@@ -9,7 +9,7 @@ export function initTerminal({ lenis } = {}) {
   const past = [];
   let at = 0;
 
-  const projects = $$('main section.station').filter(s => s.querySelector('.repo')).map(s => ({
+  const projects = $$('main [data-project]').map(s => ({
     id: s.id, name: text(s, 'h2'), kind: text(s, '.kind'), about: text(s, '.summary'), url: s.querySelector('.repo a').href,
   }));
   const links = { github: 'https://github.com/prakartii', linkedin: 'https://www.linkedin.com/in/prakarti-dubey-838534321', email: 'mailto:prakarti.dubey2006@gmail.com' };

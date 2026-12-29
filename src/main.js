@@ -12,7 +12,6 @@ import { initTerminal } from './terminal.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stations = [...document.querySelectorAll('.station')];
-const links = [...document.querySelectorAll('.lift a')];
 const canvas = document.getElementById('world');
 const loader = document.getElementById('loader');
 const lenis = reduced ? null : new Lenis({ autoRaf: true, anchors: true });
@@ -41,10 +40,6 @@ function onScroll() {
     zoom: 'desk' in d ? 0.82 : d.side === 'full' ? 1.35 : 1,
     side: d.side,
   });
-  // the floor rail would sit on top of the plain pages, so it steps aside there
-  const lift = document.querySelector('.lift');
-  lift.hidden = [...document.querySelectorAll('.page')].some(p => { const r = p.getBoundingClientRect(); return r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4; });
-  links.forEach(a => (a.dataset.go === current.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
 }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);

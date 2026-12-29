@@ -340,3 +340,22 @@ header nav button{font:500 .85rem var(--mono);background:none;color:var(--amber)
 #term form{display:flex;gap:.6rem;align-items:center;padding:.6rem 1rem;border-top:1px solid #2c365e;color:#6ee7a8}
 #term input{flex:1;min-width:0;background:none;border:0;color:#fff;font:500 1rem var(--mono);padding:.2rem}
 @media (max-width:600px){header nav{gap:.7rem;font-size:.8rem}.typed{flex-wrap:wrap}}
+
+/* trimmed: plain cards for the projects without a 3D floor */
+.chapter{padding-block:clamp(4rem,8svh,5rem) 1.4rem;border-bottom-width:4px}
+.chapter h2{font-size:clamp(2.6rem,6vw,4.4rem)}
+#builds{padding-top:3rem}
+#builds .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;align-items:start}
+#builds section{padding:0}
+#builds .card{position:static;width:100%;height:100%;align-content:start;box-shadow:none;border:1px solid var(--line)}
+#builds .card.wide{width:100%}
+#builds .film-head{grid-template-columns:minmax(0,1fr);gap:.5rem}
+@media (max-width:900px){#builds .grid{grid-template-columns:minmax(0,1fr)}}
+.card{grid-template-columns:minmax(0,1fr)}
+.card>*{min-width:0}
+.card .repo{flex-wrap:wrap}
+#builds h2::after{content:none}
+#builds .flow{flex-wrap:wrap}
+#builds .film-head{display:block}
+#builds .film-head .summary{margin-top:.75rem}
+#builds .kind{margin-top:.5rem}

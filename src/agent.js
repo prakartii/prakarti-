@@ -94,7 +94,7 @@ export function initAgent({ reduced }) {
 
   $$('[data-ask]', root).forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.ask;
-    ask(b.textContent, k === 'traceopt' ? ['project', k] : [k]);
+    ask(b.textContent, k === 'rewind' ? ['project', k] : [k]);
   }));
   root.querySelector('form').addEventListener('submit', e => {
     e.preventDefault();
@@ -104,5 +104,5 @@ export function initAgent({ reduced }) {
     ask(q, route(q));
   });
 
-  setTimeout(() => turn || ask('How does TraceOpt work?', ['project', 'traceopt']), reduced ? 0 : 900);
+  setTimeout(() => turn || ask('How does REWIND work?', ['project', 'rewind']), reduced ? 0 : 900);
 }

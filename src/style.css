@@ -409,3 +409,8 @@ header nav button{font:500 .85rem var(--mono);background:none;color:var(--amber)
   .hero h1{line-height:.92;padding-bottom:.14em;margin-top:-.08em;margin-bottom:-.04em}
   .hero .typed{flex:none}
 }
+/* wide screens: bring the intro in from the left edge, toward the middle */
+@media (min-width:1200px){
+  .hero .intro{margin-left:clamp(3rem,5.5vw,7rem)}
+  .featured{width:min(44rem,100% - 42.5rem)}
+}

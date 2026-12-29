@@ -350,50 +350,34 @@ header nav button{font:500 .85rem var(--mono);background:none;color:var(--amber)
 #builds .film-head .summary{margin-top:.75rem}
 #builds .kind{margin-top:.5rem}
 
-/* homepage: a tiled Tokyo Night desktop, in the manner of Omarchy, in the place of the 3D building */
+/* homepage: one Linux terminal, Tokyo Night colours and an Omarchy window border, in the place of the 3D building */
 #world{transition:opacity .4s}
 #world.away{opacity:0;pointer-events:none}
-.featured{--fg:#c0caf5;--mute:#565f89;--blue:#7aa2f7;--cyan:#7dcfff;--green:#9ece6a;--pink:#bb9af7;--orange:#ff9e64;--red:#f7768e;--yellow:#e0af68;--mono-t:'JetBrains Mono',var(--mono);position:absolute;pointer-events:auto;top:calc(50svh + .6rem);translate:0 -50%;right:clamp(.8rem,3.5vw,3.5rem);width:min(40rem,100% - 37rem);display:grid;gap:10px;padding:10px;border-radius:14px;color:var(--fg);font-family:var(--mono-t);background:radial-gradient(90% 70% at 85% 10%,#3d59a1 0,transparent 60%),radial-gradient(80% 70% at 5% 100%,#5a3f8f 0,transparent 60%),#16161e;box-shadow:0 40px 80px -30px #10162eaa}
-.om-bar{display:flex;align-items:center;gap:.7rem;height:2rem;padding:0 .7rem;background:#1a1b26f0;font-size:.72rem}
-.om-mark{color:var(--blue)}
-.om-ws{display:flex;flex:1;gap:.15rem;min-width:0;overflow-x:auto;scrollbar-width:none}
-.om-ws button{font:500 .72rem var(--mono-t);background:none;border:0;color:var(--mute);padding:.25rem .55rem;cursor:pointer;white-space:nowrap}
-.om-ws button:hover{color:var(--fg)}
-.om-ws button[aria-pressed=true]{color:#1a1b26;background:var(--blue)}
-.om-clock{color:var(--mute);white-space:nowrap}
-.om-win{background:#1a1b26f2;border:2px solid #2f334d;padding:1.1rem 1.3rem;font-size:.8rem}
-.om-win p{margin:0}
-.om-win:not(.om-side){border-color:transparent;background:linear-gradient(#1a1b26,#1a1b26) padding-box,linear-gradient(135deg,#33ccff,#00ff99) border-box}
-.om-dir{color:var(--cyan)}
-.om-ps{color:var(--pink)}
-.om-cmd{color:var(--fg)}
-.om-cmd::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:2px;vertical-align:text-bottom;background:var(--fg);animation:om-blink 1s steps(1) infinite}
-.om-out{display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:center;margin-top:1.1rem;min-height:10.6rem;animation:om-in .3s ease}
-.om-logo{display:grid;grid-template-columns:repeat(12,.55rem);grid-auto-rows:.9rem}
-.om-logo i.on{background:var(--c)}
-.om-info{min-width:0;line-height:1.85}
-.om-name{color:var(--c);font-weight:700;font-size:1rem}
-.om-rule{color:var(--mute);overflow:hidden;white-space:nowrap}
-.om-row{display:grid;grid-template-columns:4.2rem 1fr;gap:.6rem}
-.om-row b{color:var(--c);font-weight:600}
-.om-row a{color:var(--fg);text-underline-offset:3px;margin-right:1.1rem}
-.om-row a:hover{color:var(--c)}
-.om-dots{display:flex;margin-top:.5rem}
-.om-dots i{width:1.3rem;height:.8rem}
-.om-side{color:#868eb8;font-size:.73rem;line-height:1.7;min-height:5.4rem}
-.om-side .om-flow{display:flex;flex-wrap:wrap;gap:.1rem .55rem;margin-top:.45rem;color:var(--fg)}
-.om-flow span{animation:om-pulse 4s infinite;animation-delay:calc(var(--i) * .5s)}
-.om-flow em{font-style:normal;color:var(--mute)}
-@keyframes om-blink{50%{opacity:0}}
-@keyframes om-in{from{opacity:0;transform:translateY(5px)}}
-@keyframes om-pulse{0%,18%,100%{color:var(--fg)}6%{color:var(--green)}}
+.featured{position:absolute;pointer-events:auto;top:calc(50svh + .6rem);translate:0 -50%;right:clamp(.8rem,3.5vw,3.5rem);width:min(40rem,100% - 37rem)}
+.tm-win{height:min(27rem,100svh - 12rem);min-height:21rem;overflow-y:auto;scrollbar-width:none;padding:1.5rem 1.6rem;border:2px solid transparent;border-radius:10px;background:linear-gradient(#1a1b26,#1a1b26) padding-box,linear-gradient(135deg,#33ccff,#00ff99) border-box;box-shadow:0 40px 80px -30px #10162ecc;color:#c0caf5;font:500 .83rem/1.85 'JetBrains Mono',var(--mono);cursor:text}
+.tm-win p{margin:0;overflow-wrap:anywhere}
+.tm-user{color:#9ece6a;font-weight:700}
+.tm-dir{color:#7aa2f7;font-weight:700}
+.tm-mute{color:#737aa2}
+.tm-gap{margin-top:1.1rem!important}
+.tm-ls{display:flex;flex-wrap:wrap;gap:0 1.6rem}
+.tm-ls button{font:700 .83rem/1.85 'JetBrains Mono',var(--mono);background:none;border:0;padding:0;color:#7aa2f7;cursor:pointer}
+.tm-ls button:hover{text-decoration:underline;text-underline-offset:4px}
+.tm-ls button[aria-pressed=true]{background:#7aa2f7;color:#1a1b26}
+.tm-title{color:#e0af68;font-weight:700}
+.tm-key{display:inline-block;width:4.6rem;color:#bb9af7}
+.tm-win a{color:#7dcfff;text-underline-offset:4px;margin-right:1.4rem}
+.tm-win input{width:8rem;flex:1;min-width:4rem;padding:0;border:0;outline:0;background:none;color:inherit;font:inherit;caret-color:#c0caf5;caret-shape:block}
+.tm-last{display:flex;flex-wrap:wrap}
+.tm-last input{margin-left:1ch}
+.tm-win input:not(:focus){background:linear-gradient(#c0caf5,#c0caf5) 0 50%/.6em 1.15em no-repeat;animation:tm-blink 1s steps(1) infinite}
+@keyframes tm-blink{50%{background-size:0 0}}
 @media (max-width:900px){
   .station.hero{flex-direction:column;justify-content:flex-start;align-items:stretch;min-height:100svh;padding-top:5rem;padding-bottom:3rem;gap:1.2rem}
   .featured{position:static;translate:none;width:100%}
-  .om-win{padding:.9rem .85rem;font-size:.74rem}
-  .om-out{grid-template-columns:1fr;gap:.9rem}
-  .om-clock,.om-mark{display:none}
+  .tm-win{height:30rem;min-height:0;padding:1.1rem 1rem;font-size:.76rem}
+  .tm-ls button{font-size:.76rem}
+  .tm-win input{font-size:16px}
 }
-@media (prefers-reduced-motion:reduce){.om-cmd::after,.om-flow span,.om-out{animation:none}}
 /* keep the homepage buttons clear of the terminal */
 .station.hero .row{flex-wrap:wrap;max-width:31rem}

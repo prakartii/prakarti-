@@ -33,7 +33,7 @@ export function initAgent({ reduced }) {
 
   function route(q) {
     const s = q.toLowerCase().replace(/[\s-]/g, '');
-    const hit = projects().find(p => s.includes(p.id) || s.includes(p.name.toLowerCase().replace(/[\s-]/g, '')));
+    const hit = projects().sort((a, b) => b.id.length - a.id.length).find(p => s.includes(p.id) || s.includes(p.name.toLowerCase().replace(/[\s-]/g, '')));
     if (hit) return ['project', hit.id];
     if (/skill|stack|language|tool|tech/.test(s)) return ['skills'];
     if (/work|experience|intern(?!ship)|job|company|role/.test(s) && !/open|hire|avail/.test(s)) return ['work'];
@@ -94,7 +94,7 @@ export function initAgent({ reduced }) {
 
   $$('[data-ask]', root).forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.ask;
-    ask(b.textContent, k === 'trace' ? ['project', 'trace'] : [k]);
+    ask(b.textContent, k === 'traceopt' ? ['project', k] : [k]);
   }));
   root.querySelector('form').addEventListener('submit', e => {
     e.preventDefault();
@@ -104,5 +104,5 @@ export function initAgent({ reduced }) {
     ask(q, route(q));
   });
 
-  setTimeout(() => turn || ask('How does TRACE work?', ['project', 'trace']), reduced ? 0 : 900);
+  setTimeout(() => turn || ask('How does TraceOpt work?', ['project', 'traceopt']), reduced ? 0 : 900);
 }

@@ -403,3 +403,9 @@ header nav button{font:500 .85rem var(--mono);background:none;color:var(--amber)
   .tm-win{height:30rem;font-size:.76rem;padding:1.1rem 1rem}
   .tm-ls button{font-size:.76rem}
 }
+/* the intro runs exactly as tall as the terminal, with equal space between its pieces */
+@media (min-width:901px) and (min-height:640px){
+  .hero .intro{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:.8rem;height:min(32.75rem,100svh - 9.75rem);margin-top:1.2rem}
+  .hero h1{line-height:.92;padding-bottom:.14em;margin-top:-.08em;margin-bottom:-.04em}
+  .hero .typed{flex:none}
+}

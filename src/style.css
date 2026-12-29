@@ -400,3 +400,50 @@ header nav button{font:500 .85rem var(--mono);background:none;color:var(--amber)
 @media (max-width:900px){.home{padding-top:5.5rem}.home-in{grid-template-columns:minmax(0,1fr)}.sys-steps code{grid-column:1;grid-row:auto;justify-self:start;margin-top:.25rem;white-space:normal}}
 .who .roleline>span{display:block;position:relative;padding-left:4.2rem}
 .who .roleline small{position:absolute;left:0;top:.7rem}
+
+/* homepage, richer */
+.home{overflow:hidden;background:#f6f5fb}
+.home::after{content:none}
+.home::before{z-index:-1}
+.aurora{position:absolute;inset:0;z-index:-2;filter:blur(70px);pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;width:46vw;height:46vw;opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:#a9b8ff;left:-12vw;top:-16vw}
+.aurora i:nth-child(2){background:#d9b8ff;right:-8vw;top:-10vw;animation-delay:-6s}
+.aurora i:nth-child(3){background:#ffc4d6;right:10vw;bottom:-22vw;animation-delay:-11s}
+.aurora i:nth-child(4){background:#ffe0ae;left:18vw;bottom:-28vw;animation-delay:-3s}
+@keyframes drift{to{transform:translate(9vw,6vw) scale(1.18)}}
+.net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,#0006,#000 55%)}
+.home-in{grid-template-columns:minmax(0,1.05fr) minmax(0,32rem)}
+.who h1{font-size:clamp(4.2rem,10vw,9rem);line-height:.86;letter-spacing:-.045em}
+.who h1 em{background:linear-gradient(100deg,#2b44d0 10%,#7c5cff 35%,#e0699a 55%,#7c5cff 75%,#2b44d0 90%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite;padding:0 .08em .12em 0;margin-bottom:-.08em}
+@keyframes sheen{to{background-position:250% 0}}
+.status{box-shadow:0 8px 24px -12px #2b44d066;backdrop-filter:blur(8px)}
+.who .roleline{background:#ffffff8c;backdrop-filter:blur(10px);border:1px solid #fff;border-radius:14px;padding:.2rem 1.1rem;box-shadow:0 20px 40px -28px #10162e66}
+.who .roleline>span:last-child{border-bottom:0}
+.who .btn:not(.alt){background:linear-gradient(120deg,#2b44d0,#6a4cf0);box-shadow:0 14px 28px -12px #2b44d0;border-color:transparent}
+.who .btn.alt{background:#fff;color:var(--ink);border-color:#d6d8e6}
+.who .row .btn{transition:transform .2s}.who .row .btn:hover{transform:translateY(-3px)}
+
+.stage{position:relative;--rx:3deg;--ry:-8deg}
+.stage .sys{position:relative;z-index:1;border:1px solid transparent;background:linear-gradient(var(--night),var(--night)) padding-box,linear-gradient(140deg,#8fb0ff,#2c355c 30%,#2c355c 70%,#e0699a) border-box;box-shadow:0 60px 90px -40px #10162ebf,0 0 80px -20px #7c5cff80;transform:perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out}
+.orb{position:absolute;z-index:2;font:500 .8rem var(--mono);background:#ffffffd9;backdrop-filter:blur(8px);border:1px solid #fff;border-radius:99px;padding:.45rem .9rem;box-shadow:0 16px 30px -14px #10162e80;animation:bob 6s ease-in-out infinite alternate}
+.orb::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:.5rem;background:var(--cobalt)}
+.o1{top:-1.2rem;left:-1.6rem}
+.o2{top:-1.6rem;right:2.2rem;animation-delay:-2s}.o2::before{background:#1c7a58}
+.o3{top:46%;right:-2.6rem;animation-delay:-4s}.o3::before{background:#e0699a}
+.o4{bottom:-1.3rem;left:1.8rem;animation-delay:-1s}.o4::before{background:#7c5cff}
+.o5{bottom:-1.5rem;right:1.2rem;animation-delay:-3s}.o5::before{background:var(--amber)}
+@keyframes bob{from{translate:0 -6px}to{translate:0 8px}}
+@media (max-width:900px){.stage{--rx:0deg;--ry:0deg;margin-top:1rem}.o3{display:none}.o1{left:-.4rem}.who h1{font-size:clamp(3.8rem,19vw,6rem)}}
+@media (prefers-reduced-motion:reduce){.aurora i,.who h1 em,.orb{animation:none}}
+.o1{top:-2rem}.o2{top:-2.2rem;right:9rem}.o4{bottom:-1.8rem}.o5{bottom:-2rem}
+@media (max-width:900px){.home-in{grid-template-columns:minmax(0,1fr)}.who h1{font-size:clamp(3.8rem,19vw,6rem)}.o1{top:-1.8rem}.o2{right:.5rem}}
+/* soft gradients instead of a blur filter, which is costly to animate */
+.aurora{filter:none}
+.aurora i{opacity:.75}
+.aurora i:nth-child(1){background:radial-gradient(closest-side,#a9b8ff,transparent)}
+.aurora i:nth-child(2){background:radial-gradient(closest-side,#d9b8ff,transparent)}
+.aurora i:nth-child(3){background:radial-gradient(closest-side,#ffc4d6,transparent)}
+.aurora i:nth-child(4){background:radial-gradient(closest-side,#ffe0ae,transparent)}
+.aurora i{width:60vw;height:60vw}
+.who h1 em{padding-bottom:.24em;margin-bottom:-.24em}

@@ -381,3 +381,25 @@ header nav button{font:500 .85rem var(--mono);background:none;color:var(--amber)
 }
 /* keep the homepage buttons clear of the terminal */
 .station.hero .row{flex-wrap:wrap;max-width:31rem}
+/* a slightly larger terminal with a slim title bar */
+.featured{width:min(44rem,100% - 37.5rem)}
+.tm-frame{border:2px solid transparent;border-radius:10px;background:linear-gradient(#1a1b26,#1a1b26) padding-box,linear-gradient(135deg,#33ccff,#00ff99) border-box;box-shadow:0 40px 80px -30px #10162ecc;overflow:hidden}
+.tm-bar{display:flex;align-items:center;justify-content:space-between;height:2.5rem;padding:0 1.1rem;background:#16161e;border-bottom:1px solid #292e42;color:#737aa2}
+.tm-bar b{font:500 .74rem 'JetBrains Mono',var(--mono)}
+.tm-bar span{display:flex;gap:.5rem}
+.tm-bar i{width:10px;height:10px;border-radius:50%;background:#3b4261}
+.tm-win{border:0;border-radius:0;background:none;box-shadow:none;height:min(30rem,100svh - 12.5rem);font-size:.88rem;padding:1.6rem 1.9rem}
+.tm-ls button{font-size:.88rem}
+/* intro: space the pieces out evenly down the left side */
+@media (min-width:901px){
+  .hero .intro{gap:clamp(1rem,3.4vh,2rem);max-width:31rem}
+  .hero .intro>*{margin-block:0}
+  .hero .roleline{gap:.7rem}
+  .hero .row{gap:.4rem .8rem}
+  .hero .row::after{content:"";flex-basis:100%;order:1}
+  .hero .row>a:nth-child(n+3){order:2}
+}
+@media (max-width:900px){
+  .tm-win{height:30rem;font-size:.76rem;padding:1.1rem 1rem}
+  .tm-ls button{font-size:.76rem}
+}

@@ -9,8 +9,6 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { initToys } from './toys.js';
 import { initTerminal } from './terminal.js';
-import { initSystems } from './systems.js';
-import { initHero } from './hero.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stations = [...document.querySelectorAll('.station')];
@@ -20,9 +18,7 @@ const lenis = reduced ? null : new Lenis({ autoRaf: true, anchors: true });
 
 let world = null, ORDER = [];
 initToys({ act: id => world?.act(id) });
-initTerminal({ lenis });
-initSystems({ reduced });
-initHero({ reduced });
+initTerminal({ lenis, reduced });
 
 const hide = () => loader.classList.add('done');
 hide(); // the homepage is plain HTML; the 3D scenes further down load behind it
@@ -58,7 +54,7 @@ if (!reduced) {
   }), { threshold: 0.15 });
   document.querySelectorAll('.card,.job').forEach(c => seen.observe(c));
   gsap.from('.who > *', { y: 34, opacity: 0, stagger: 0.09, duration: 0.8, ease: 'power4.out', delay: 0.1, clearProps: 'transform,opacity' });
-  gsap.from('.stage', { y: 60, opacity: 0, duration: 1.1, ease: 'power4.out', delay: 0.35, clearProps: 'transform,opacity' });
+  gsap.from('.shell', { y: 60, opacity: 0, duration: 1.1, ease: 'power4.out', delay: 0.35, clearProps: 'transform,opacity' });
 }
 
 document.querySelector('[data-copy]').addEventListener('click', async e => {

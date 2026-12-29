@@ -2,15 +2,15 @@
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const text = (el, s) => el.querySelector(s)?.textContent.trim() ?? '';
 
-export function initTerminal({ lenis } = {}) {
+export function initTerminal() {
   const dialog = document.getElementById('term');
   const out = dialog.querySelector('.term-out');
   const input = dialog.querySelector('input');
   const past = [];
   let at = 0;
 
-  const projects = $$('main section.station').filter(s => s.querySelector('.repo')).map(s => ({
-    id: s.id, name: text(s, 'h2'), kind: text(s, '.kind'), about: text(s, '.summary'), url: s.querySelector('.repo a').href,
+  const projects = $$('.project').map(s => ({
+    id: s.id, name: text(s, 'h3'), kind: text(s, '.kind'), about: text(s, '.summary'), url: s.querySelector('a.repo').href,
   }));
   const links = { github: 'https://github.com/prakartii', linkedin: 'https://www.linkedin.com/in/prakarti-dubey-838534321', email: 'mailto:prakarti.dubey2006@gmail.com' };
 
@@ -32,7 +32,7 @@ export function initTerminal({ lenis } = {}) {
 
   const commands = {
     help: ['list the commands', () => Object.entries(commands).forEach(([k, [d]]) => say(`${k.padEnd(12)}${d}`))],
-    about: ['who I am', () => { say(document.querySelector('.headline').textContent); $$('.roleline > span').forEach(s => say(s.textContent)); }],
+    about: ['who I am', () => { say(document.querySelector('.headline').textContent); $$('.roleline li').forEach(s => say(`${text(s, 'span')}: ${text(s, 'b')}`)); }],
     experience: ['where I have worked', () => $$('.job').forEach(j => { say(`${text(j, 'h3')}  |  ${text(j, '.role')}  |  ${text(j, '.when')}`, 'hi'); say(text(j, '.summary')); })],
     projects: ['what I have built', () => { projects.forEach(p => { say(p.id, 'hi'); say(`${p.name}: ${p.kind}`); }); say('Type "cat trace" to read one, or "goto trace" to see it.', 'dim'); }],
     cat: ['read a project: cat rewind', arg => {
@@ -40,13 +40,13 @@ export function initTerminal({ lenis } = {}) {
       if (!p) return say(`Which one? ${projects.map(p => p.id).join(', ')}`, 'err');
       say(`${p.name}: ${p.kind}`, 'hi'); say(p.about); say(p.url, '', p.url);
     }],
-    skills: ['languages and tools', () => $$('.skills > div').forEach(d => { say(text(d, 'dt'), 'hi'); say($$('li', d).map(l => l.textContent).join(', ')); })],
+    skills: ['languages and tools', () => $$('.skills > div').forEach(d => { say(text(d, 'dt'), 'hi'); say($$('dd span', d).map(l => l.textContent).join(', ')); })],
     education: ['studies and awards', () => { $$('#education .two div > *').forEach(e => say(e.textContent)); $$('#education .points li').forEach(l => say('* ' + l.textContent)); }],
     contact: ['reach me', () => Object.entries(links).forEach(([k, url]) => say(`${k}: ${url.replace('mailto:', '')}`, '', url))],
     goto: ['jump to a section: goto contact', arg => {
-      const ids = ['home', 'experience', ...projects.map(p => p.id), 'about', 'contact'];
+      const ids = ['home', 'experience', 'projects', ...projects.map(p => p.id), 'about', 'contact'];
       if (!ids.includes(arg)) return say(`Where to? ${ids.join(', ')}`, 'err');
-      go(arg === 'experience' ? 'sec-experience' : arg);
+      go(['experience', 'projects'].includes(arg) ? `sec-${arg}` : arg);
     }],
     clear: ['empty the screen', () => out.replaceChildren()],
     exit: ['close the terminal', () => dialog.close()],
@@ -79,11 +79,10 @@ export function initTerminal({ lenis } = {}) {
   $$('[data-run-cmd]', dialog).forEach(b => b.addEventListener('click', () => run(b.dataset.runCmd)));
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => { lenis?.start(); document.documentElement.classList.remove('term-open'); });
+  dialog.addEventListener('close', () => { document.documentElement.classList.remove('term-open'); });
 
   function open() {
     if (dialog.open) return;
-    lenis?.stop();
     document.documentElement.classList.add('term-open');
     dialog.showModal();
     input.focus();

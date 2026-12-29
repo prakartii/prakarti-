@@ -1,96 +1,75 @@
-// Homepage terminal: "runs" each featured project. Names, summaries, stages and links are read from the page.
-const RUNS = [
-  { id: 'rewind', file: 'rewind', cmd: './rewind --input first_person.mp4',
-    results: [['challenge score', ''], ['rewind      ', '████████████████████ 0.327', 'ft-ok'], ['even spacing', '███████ 0.112', 'ft-dim']] },
-  { id: 'trace', file: 'trace', cmd: './trace watch --source warehouse.cam',
-    results: [['live: React dashboard over WebSockets, incident replay, what-if view', 'ft-ok']] },
-  { id: 'proofloop', file: 'proofloop', cmd: './proofloop gate --suite claims',
-    results: [['90 passing pytest tests · 2,500 synthetic claims', 'ft-ok'], ['release gate: PASS or BLOCKED from eight checks', '']] },
-  { id: 'agentgit', file: 'agentgit', cmd: './agentgit replay --fork-at-step',
-    results: [['replays without a model or server; a drifting run fails CI', 'ft-ok']] },
+// Homepage terminal: a project picker. Names, stages and links are read from the page.
+const PICKS = [
+  { id: 'rewind', tag: 'video summarisation', stat: '0.327', note: 'challenge score, against 0.112 for even spacing',
+    about: 'Cuts long first-person video down to the moments that add new actions.' },
+  { id: 'trace', tag: 'warehouse vision', stat: 'Live', note: 'risk flags on a real-time dashboard',
+    about: 'Spots risky handling and unstable loads, then suggests a safer move.' },
+  { id: 'proofloop', tag: 'agent reliability', stat: '90', note: 'passing tests behind the release gate',
+    about: 'Turns an agent failure into a rule that blocks the next bad release.' },
+  { id: 'agentgit', tag: 'version control for agents', stat: 'Offline', note: 'replay with no model or server',
+    about: 'Records an agent run, then replays, forks and diffs it.' },
 ];
 
 export function initFeatured({ reduced }) {
   const root = document.getElementById('featured');
-  const tabs = root.querySelector('.ft-tabs'), body = root.querySelector('.ft-body');
+  const menu = root.querySelector('.ft-menu'), out = root.querySelector('.ft-out'), cmd = root.querySelector('.ft-cmd');
   const el = (tag, cls, content = '') => Object.assign(document.createElement(tag), { className: cls, textContent: content });
-  let timers = [], current = 0, held = false;
+  let current = 0, auto;
 
-  const projects = RUNS.map(run => {
-    const p = document.getElementById(run.id), text = s => p.querySelector(s).textContent.trim();
-    return { ...run, name: text('h2'), kind: text('.kind'), about: text('.summary'),
-      stages: [...p.querySelectorAll('ol.flow li')].map(l => l.textContent.trim()), url: p.querySelector('.repo a').href };
+  const projects = PICKS.map(pick => {
+    const p = document.getElementById(pick.id);
+    return { ...pick, name: p.querySelector('h2').textContent.trim(), url: p.querySelector('.repo a').href,
+      stages: [...p.querySelectorAll('ol.flow li')].map(l => l.textContent.trim()) };
   });
 
   const buttons = projects.map((p, i) => {
-    const b = el('button', '', `${p.file}.sh`);
+    const b = el('button', '');
     b.type = 'button';
-    b.addEventListener('click', () => { held = true; show(i); });
-    tabs.append(b);
+    b.append(el('span', '', p.name), el('span', '', p.tag));
+    b.addEventListener('click', () => { stop(); show(i); });
+    menu.append(b);
     return b;
   });
 
-  const prompt = () => {
-    const line = el('p', ''), ps = el('span', 'ft-ps', 'prakarti@dev');
-    ps.append(' ', el('b', '', '~/projects'), ' $ ');
-    const cmd = el('span', 'ft-cmd ft-caret');
-    line.append(ps, cmd);
-    return [line, cmd];
-  };
-
-  // everything the run prints after the command, one entry per line
-  function output(p) {
-    const lines = p.stages.map((s, i) => {
-      const line = el('p', '');
-      line.append(el('span', 'ft-dim', `[${i + 1}/${p.stages.length}] `), `${s} `.padEnd(30, '·') + ' ', el('span', 'ft-ok', 'ok'));
-      return line;
-    });
-    lines.push(el('p', 'ft-head gap', `# ${p.name} | ${p.kind}`), el('p', 'ft-about', p.about));
-    p.results.forEach((r, i) => {
-      const bar = r.length === 3;
-      const line = el('p', `${bar ? r[2] : r[1]}${i ? '' : ' gap'}`, bar ? `${r[0]}  ${r[1]}` : r[0]);
-      lines.push(line);
-    });
-    const links = el('p', 'gap');
-    links.append(
-      Object.assign(el('a', '', '→ view project'), { href: `#${p.id}` }),
-      Object.assign(el('a', '', '→ source code'), { href: p.url, target: '_blank', rel: 'noopener' }),
-    );
-    lines.push(links);
-    return lines;
-  }
-
-  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-
-  // move on to the next project unless the reader has taken over
-  function advance() {
-    if (held) return;
-    if (root.matches(':hover')) later(advance, 4000);
-    else show((current + 1) % projects.length);
-  }
-
   function show(i) {
     current = i;
-    timers.forEach(clearTimeout);
-    timers = [];
     const p = projects[i];
     buttons.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-    const [line, cmd] = prompt(), rest = output(p), [end] = prompt();
-    end.classList.add('gap');
-    body.replaceChildren(line, ...rest, end);
-    body.scrollTop = 0;
-    if (reduced) {
-      cmd.textContent = p.cmd;
-      cmd.classList.remove('ft-caret');
-      return;
-    }
-    [...rest, end].forEach(n => (n.style.visibility = 'hidden'));
-    [...p.cmd].forEach((_, n) => later(() => (cmd.textContent = p.cmd.slice(0, n + 1)), 300 + n * 32));
-    const start = 500 + p.cmd.length * 32;
-    later(() => cmd.classList.remove('ft-caret'), start);
-    [...rest, end].forEach((node, n) => later(() => (node.style.visibility = ''), start + n * 170));
-    later(advance, start + rest.length * 170 + 7000);
+    cmd.textContent = `open ${p.id}`;
+
+    const stat = el('p', 'ft-stat');
+    stat.append(el('strong', '', p.stat), el('span', '', p.note));
+    const flow = el('p', 'ft-flow');
+    p.stages.forEach((s, n) => {
+      if (n) flow.append(el('em', '', '→'));
+      const step = el('span', '', s);
+      step.style.setProperty('--i', n);
+      flow.append(step);
+    });
+    const links = el('p', 'ft-links');
+    links.append(
+      Object.assign(el('a', '', 'view project'), { href: `#${p.id}` }),
+      Object.assign(el('a', '', 'source code ↗'), { href: p.url, target: '_blank', rel: 'noopener' }),
+    );
+    out.replaceChildren(stat, el('p', 'ft-about', p.about), flow, links);
+    out.style.animation = 'none';
+    void out.offsetWidth; // restart the fade-in
+    out.style.animation = '';
   }
 
+  const stop = () => clearInterval(auto);
+
+  menu.addEventListener('keydown', e => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    stop();
+    show((current + step + projects.length) % projects.length);
+    buttons[current].focus();
+  });
+
   show(0);
+  cmd.classList.add('ft-caret');
+  // walk down the list until the reader takes over
+  if (!reduced) auto = setInterval(() => { if (!root.matches(':hover, :focus-within')) show((current + 1) % projects.length); }, 6000);
 }

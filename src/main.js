@@ -9,7 +9,7 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { initToys } from './toys.js';
 import { initTerminal } from './terminal.js';
-import { initAgent } from './agent.js';
+import { initFeatured } from './featured.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stations = [...document.querySelectorAll('.station')];
@@ -20,7 +20,7 @@ const lenis = reduced ? null : new Lenis({ autoRaf: true, anchors: true });
 let world = null, ORDER = [];
 initToys({ act: id => world?.act(id) });
 initTerminal({ lenis });
-initAgent({ reduced });
+initFeatured({ reduced });
 
 const hide = () => loader.classList.add('done');
 hide(); // the homepage needs no 3D; the scenes further down load behind it
@@ -36,7 +36,7 @@ function onScroll() {
   let current = stations[0];
   for (const s of stations) if (s.getBoundingClientRect().top <= innerHeight * 0.45) current = s;
   const d = current.dataset;
-  canvas.classList.toggle('away', 'hero' in d); // the homepage has the agent console instead of the building
+  canvas.classList.toggle('away', 'hero' in d); // the homepage has the featured-work window instead of the building
   world?.set({
     floor: ORDER.indexOf(d.floor),
     wide: 'hero' in d ? 1 : 0,

@@ -9,6 +9,7 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { initToys } from './toys.js';
 import { initTerminal } from './terminal.js';
+import { initSystems } from './systems.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stations = [...document.querySelectorAll('.station')];
@@ -19,8 +20,10 @@ const lenis = reduced ? null : new Lenis({ autoRaf: true, anchors: true });
 let world = null, ORDER = [];
 initToys({ act: id => world?.act(id) });
 initTerminal({ lenis });
+initSystems({ reduced });
 
 const hide = () => loader.classList.add('done');
+hide(); // the homepage is plain HTML; the 3D scenes further down load behind it
 import('./world.js')
   .then(async m => {
     ORDER = m.ORDER;
@@ -52,27 +55,13 @@ if (!reduced) {
     seen.unobserve(e.target);
   }), { threshold: 0.15 });
   document.querySelectorAll('.card,.job').forEach(c => seen.observe(c));
-  gsap.from('.intro > *', { y: 24, stagger: 0.07, duration: 0.6, ease: 'power3.out', delay: 0.2 });
+  gsap.from('.who > *, .sys', { y: 24, stagger: 0.07, duration: 0.6, ease: 'power3.out', delay: 0.2 });
 }
 
 document.querySelector('[data-copy]').addEventListener('click', async e => {
   const b = e.currentTarget;
   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = 'Copy it from above'; }
 });
-
-const typed = document.querySelector('[data-typed]');
-if (!reduced) {
-  const lines = ['release gates for AI agents', 'survival models on PET/CT radiomics', 'retrieval over knowledge graphs', 'real-time vision pipelines', 'developer tools for agent runs'];
-  let line = 0, n = lines[0].length, step = -1;
-  (function type() {
-    n += step;
-    if (n < 0) { n = 0; step = 1; line = (line + 1) % lines.length; }
-    typed.textContent = lines[line].slice(0, n);
-    let wait = step > 0 ? 55 : 24;
-    if (n >= lines[line].length) { step = -1; wait = 1900; }
-    setTimeout(type, wait);
-  })();
-}
 
 // show the reel already picked, so the six chosen clips are lit when it scrolls into view
 const reel = document.querySelector('[data-toy=reel]');

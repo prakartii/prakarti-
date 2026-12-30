@@ -87,3 +87,9 @@ new IntersectionObserver(([e], seen) => {
   reel.querySelector('[data-pick=smart]').click();
   seen.disconnect();
 }, { threshold: 0.6 }).observe(reel);
+
+// clock on the homepage's top bar
+const clock = document.querySelector('header .clock');
+const tick = () => (clock.textContent = new Date().toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' }));
+tick();
+setInterval(tick, 15000);

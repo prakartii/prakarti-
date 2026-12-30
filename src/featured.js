@@ -41,11 +41,24 @@ export function initFeatured({ reduced }) {
     ];
   };
 
+  // system-info card for the first screen
+  const fetchCard = () => {
+    const logo = el('div', 'nf-logo');
+    logo.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#e8e4ff" d="M60 6 76 36H44Z"/><path fill="#a9a2f5" d="M40 44h40l34 66H86L60 62 34 110H6Z"/><text x="60" y="108" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="24" fill="#f7b9cf">PD</text></svg>';
+    const group = (cls, title, rows) => el('div', `nf-box ${cls}`, el('p', 'nf-head', title),
+      ...rows.map(([k, v]) => el('p', '', el('span', 'nf-key', k), el('span', '', v))));
+    return el('div', 'nf tm-gap', logo, el('div', 'nf-info',
+      group('nf-a', 'Now', [['work', 'Software Developer @ LockedIn'], ['ml', 'ML Intern @ Bahbeta AI'], ['edu', 'CS @ VIT · CGPA 9.01']]),
+      group('nf-b', 'Stack', [['lang', 'Python, C++, TypeScript'], ['ai', 'PyTorch, Scikit-learn, LLMs'], ['infra', 'FastAPI, Neo4j, Docker']]),
+      group('nf-c', 'Top build', [['build', 'REWIND, video summariser']])));
+  };
+
   // one screen per command, as if the terminal were cleared each time
   function screen(typed, body, selected, animate) {
     timers.forEach(clearTimeout);
     timers = [];
-    const ls = command('ls'), list = el('div', 'tm-ls');
+    const card = typed === 'neofetch';
+    const ls = command('ls', card ? 'tm-gap' : ''), list = el('div', 'tm-ls');
     projects.forEach(p => {
       const b = el('button', '', `${p.id}/`);
       b.type = 'button';
@@ -53,9 +66,10 @@ export function initFeatured({ reduced }) {
       b.addEventListener('click', () => open(p));
       list.append(b);
     });
-    const run = command(typed, 'tm-gap'), last = el('p', 'tm-last tm-gap', ...prompt(), input);
-    const after = [...body, last];
-    win.replaceChildren(ls.line, list, run.line, ...after);
+    const run = command(typed, card ? '' : 'tm-gap'), last = el('p', 'tm-last tm-gap', ...prompt(), input);
+    // the first screen reads neofetch, then ls; every other command shows the folders first
+    const after = card ? [...body, ls.line, list, last] : [...body, last];
+    win.replaceChildren(...(card ? [run.line] : [ls.line, list, run.line]), ...after);
     win.scrollTop = 0;
     input.value = '';
     if (!animate || reduced) return;
@@ -73,9 +87,10 @@ export function initFeatured({ reduced }) {
     const p = projects.find(x => words.includes(x.id));
     if (p) return open(p, text);
     const say = (...lines) => screen(text, lines.map((l, i) => el('p', i ? '' : 'tm-gap', l)), null, false);
+    if (words[0] === 'neofetch') return screen(text, [fetchCard()], null, false);
     if (words[0] === 'resume') return say(link('Prakarti_Dubey_Resume.pdf ↓', './Prakarti_Dubey_Resume.pdf'));
     if (!text || words[0] === 'clear' || words[0] === 'ls') return say('click a folder above, or type its name');
-    if (words[0] === 'help') return say('commands: ls, cat <project>, resume, clear', `projects: ${projects.map(x => x.id).join(', ')}`);
+    if (words[0] === 'help') return say('commands: neofetch, ls, cat <project>, resume, clear', `projects: ${projects.map(x => x.id).join(', ')}`);
     say(`bash: ${words[0]}: command not found (try help)`);
   }
 
@@ -88,5 +103,5 @@ export function initFeatured({ reduced }) {
     if (!e.target.closest('a, button, input') && !String(getSelection())) input.focus({ preventScroll: true });
   });
 
-  screen(`cat rewind/README`, readme(projects[0]), projects[0], true);
+  screen('neofetch', [fetchCard()], null, true);
 }

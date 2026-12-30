@@ -435,3 +435,41 @@ header nav button{font:500 .85rem var(--mono);background:none;color:var(--amber)
 @media (max-width:900px){.xp{grid-template-columns:1fr 1fr}.xp a:nth-child(odd){border-left:0}}
 /* phones: the terminal takes the full width */
 @media (max-width:900px){.featured{width:100%}}
+/* homepage as a dusk Linux desktop */
+.station.hero{isolation:isolate;background:#4a4798 url('./dusk.svg') center bottom/cover no-repeat}
+.hero h1,.hero .headline{color:#fff;text-shadow:0 2px 24px #14163f80}
+.hero h1 em{color:#ffc4e1}
+.hero .headline *{color:#fff}
+.hero .row>a:not(.btn){color:#fff}
+header .clock{display:none}
+body:has(#world.away) header{padding:.3rem 1rem;background:#1d1c3acc;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff1f}
+body:has(#world.away) header>*{background:none;box-shadow:none;padding:.35rem .4rem;color:#eceafd}
+body:has(#world.away) header .clock{display:block;font:500 .78rem 'JetBrains Mono',var(--mono);pointer-events:none}
+body:has(#world.away) header nav{margin-left:auto;margin-right:1.2rem}
+.tm-frame{border:1px solid #ffffff2e;background:#1f1d38d9;backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 40px 90px -30px #0b0c2ecc}
+.tm-bar{justify-content:center;position:relative;height:2.2rem;background:#ffffff0f;border-bottom-color:#ffffff17;color:#b9b6da}
+.tm-bar span{position:absolute;right:1rem}
+.tm-bar i{background:#ffffff40}
+.tm-win{color:#e4e2f7}
+.nf{display:flex;align-items:center;gap:1.4rem}
+.nf-logo{flex:none;width:6.5rem}
+.nf-logo svg{display:block;width:100%}
+.nf-info{flex:1;min-width:0;display:grid;gap:.55rem;font-size:.92em;line-height:1.55}
+.nf-box{border:1px solid;border-top:0;border-radius:0 0 4px 4px;padding:0 .7rem .25rem}
+.nf-box .nf-head{display:flex;align-items:center;gap:.6rem;margin:0 -.7rem;color:#fff}
+.nf-head::before,.nf-head::after{content:"";flex:1;height:1px;background:var(--c);opacity:.55}
+.nf-box p{display:flex;gap:.6rem}
+.nf-key{flex:none;width:3.2rem;color:var(--c);font-weight:700}
+.nf-a{--c:#7ee0e8}.nf-b{--c:#9fe89f}.nf-c{--c:#f0a0dc}
+.nf-box{border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.xp{background:#1d1c3ab8;backdrop-filter:blur(14px);border-color:#ffffff24}
+.xp a{color:#fff}
+.xp a+a{border-left-color:#ffffff1c}
+.xp a:hover,.xp a:focus-visible{background:#ffffff14;border-top-color:#f7b9cf}
+.xp-when{color:#bdbae0}
+.xp-role{color:#f7b9cf}
+.xp-what{color:#d6d4ee}
+@media (max-width:900px){.nf{display:block}.nf-logo{display:none}.xp a:nth-child(odd){border-left:0}}
+@media (max-width:900px){body:has(#world.away) header .clock{display:none}body:has(#world.away) header nav{margin-right:0}}
+.station.hero .intro{background:none;box-shadow:none}
+@media (max-width:900px){.station.hero .intro{padding:0}}

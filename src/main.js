@@ -11,6 +11,7 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { initToys } from './toys.js';
 import { initTerminal } from './terminal.js';
+import { initNetwork } from './network.js';
 import { initFeatured } from './featured.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,7 +23,8 @@ const lenis = reduced ? null : new Lenis({ autoRaf: true, anchors: true });
 let world = null, ORDER = [];
 initToys({ act: id => world?.act(id) });
 initTerminal({ lenis });
-initFeatured({ reduced });;
+initFeatured({ reduced });
+initNetwork({ reduced });
 
 const hide = () => loader.classList.add('done');
 hide(); // the homepage needs no 3D; the scenes further down load behind it
@@ -87,9 +89,3 @@ new IntersectionObserver(([e], seen) => {
   reel.querySelector('[data-pick=smart]').click();
   seen.disconnect();
 }, { threshold: 0.6 }).observe(reel);
-
-// clock on the homepage's top bar
-const clock = document.querySelector('header .clock');
-const tick = () => (clock.textContent = new Date().toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' }));
-tick();
-setInterval(tick, 15000);

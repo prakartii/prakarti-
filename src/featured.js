@@ -41,24 +41,30 @@ export function initFeatured({ reduced }) {
     ];
   };
 
-  // system-info card for the first screen
-  const fetchCard = () => {
-    const logo = el('div', 'nf-logo');
-    logo.innerHTML = '<svg viewBox="0 0 120 134" aria-hidden="true"><defs><linearGradient id="pdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c3b8ff"/><stop offset="1" stop-color="#f6a6d8"/></linearGradient></defs><path d="M60 5 114 36v62L60 129 6 98V36Z" fill="url(#pdg)" fill-opacity=".22" stroke="url(#pdg)" stroke-width="3" stroke-linejoin="round"/><path d="M60 17 104 42v50L60 117 16 92V42Z" fill="none" stroke="url(#pdg)" stroke-width="1" stroke-dasharray="2 4"/><g fill="none" stroke="url(#pdg)" stroke-width="9" stroke-linejoin="round"><path d="M32 91V44h13a13.5 13.5 0 0 1 0 27H32"/><path d="M67 44h4a23.5 23.5 0 0 1 0 47h-4Z"/></g><g fill="#fff"><circle cx="60" cy="5" r="3.5"/><circle cx="114" cy="98" r="3.5"/><circle cx="6" cy="98" r="3.5"/></g></svg>';
-    const group = (cls, title, rows) => el('div', `nf-box ${cls}`, el('p', 'nf-head', title),
-      ...rows.map(([k, v]) => el('p', '', el('span', 'nf-key', k), el('span', '', v))));
-    return el('div', 'nf tm-gap', logo, el('div', 'nf-info',
-      group('nf-a', 'Now', [['work', 'Software Developer @ LockedIn'], ['ml', 'ML Intern @ Bahbeta AI'], ['edu', 'CS @ VIT · CGPA 9.01']]),
-      group('nf-b', 'Stack', [['lang', 'Python, C++, TypeScript'], ['ai', 'PyTorch, Scikit-learn, LLMs'], ['infra', 'FastAPI, Neo4j, Docker']]),
-      group('nf-c', 'Top build', [['build', 'REWIND, video summariser']])));
+  // the first screen: who she is, the stack, and the projects as a clickable listing
+  const SHORT = { rewind: 'video summariser for first-person footage', trace: 'warehouse risk detection', proofloop: 'release gate for AI agents', agentgit: 'replay and diff agent runs' };
+  const intro = () => {
+    const pair = (k, v) => el('p', 'nf-row', el('span', 'nf-key', k), el('span', '', v));
+    return el('div', 'nf',
+      el('p', 'nf-name', 'Prakarti Dubey'),
+      pair('work', 'Software Developer @ LockedIn'),
+      pair('', 'Machine Learning Intern @ Bahbeta AI'),
+      pair('study', 'CS @ VIT, class of 2028, CGPA 9.01'),
+      pair('stack', 'Python, C++, TypeScript, PyTorch, FastAPI, Neo4j, Docker'));
   };
+  const listing = () => el('div', 'nf-list', ...projects.map(p => {
+    const b = el('button', '', el('span', 'nf-dir', `${p.id}/`), el('span', 'nf-what', SHORT[p.id]), el('span', 'nf-go', '↵'));
+    b.type = 'button';
+    b.addEventListener('click', () => open(p));
+    return b;
+  }));
 
   // one screen per command, as if the terminal were cleared each time
   function screen(typed, body, selected, animate) {
     timers.forEach(clearTimeout);
     timers = [];
-    const card = typed === 'neofetch';
-    const ls = command('ls', card ? 'tm-gap' : ''), list = el('div', 'tm-ls');
+    const home = typed === 'whoami';
+    const ls = command(home ? 'ls projects/' : 'ls', home ? 'tm-gap' : ''), list = el('div', 'tm-ls');
     projects.forEach(p => {
       const b = el('button', '', `${p.id}/`);
       b.type = 'button';
@@ -66,10 +72,10 @@ export function initFeatured({ reduced }) {
       b.addEventListener('click', () => open(p));
       list.append(b);
     });
-    const run = command(typed, card ? '' : 'tm-gap'), last = el('p', 'tm-last tm-gap', ...prompt(), input);
-    // the first screen reads neofetch, then ls; every other command shows the folders first
-    const after = card ? [...body, ls.line, list, last] : [...body, last];
-    win.replaceChildren(...(card ? [run.line] : [ls.line, list, run.line]), ...after);
+    const run = command(typed, home ? '' : 'tm-gap'), last = el('p', 'tm-last tm-gap', ...prompt(), input);
+    // the first screen reads whoami, then the project listing; other commands show the folders first
+    const after = home ? [...body, ls.line, listing(), last] : [...body, last];
+    win.replaceChildren(...(home ? [run.line] : [ls.line, list, run.line]), ...after);
     win.scrollTop = 0;
     input.value = '';
     if (!animate || reduced) return;
@@ -87,10 +93,10 @@ export function initFeatured({ reduced }) {
     const p = projects.find(x => words.includes(x.id));
     if (p) return open(p, text);
     const say = (...lines) => screen(text, lines.map((l, i) => el('p', i ? '' : 'tm-gap', l)), null, false);
-    if (words[0] === 'neofetch') return screen(text, [fetchCard()], null, false);
+    if (['whoami', 'home', 'neofetch'].includes(words[0])) return screen('whoami', [intro()], null, false);
     if (words[0] === 'resume') return say(link('Prakarti_Dubey_Resume.pdf ↓', './Prakarti_Dubey_Resume.pdf'));
     if (!text || words[0] === 'clear' || words[0] === 'ls') return say('click a folder above, or type its name');
-    if (words[0] === 'help') return say('commands: neofetch, ls, cat <project>, resume, clear', `projects: ${projects.map(x => x.id).join(', ')}`);
+    if (words[0] === 'help') return say('commands: whoami, ls, cat <project>, resume, clear', `projects: ${projects.map(x => x.id).join(', ')}`);
     say(`bash: ${words[0]}: command not found (try help)`);
   }
 
@@ -103,5 +109,5 @@ export function initFeatured({ reduced }) {
     if (!e.target.closest('a, button, input') && !String(getSelection())) input.focus({ preventScroll: true });
   });
 
-  screen('neofetch', [fetchCard()], null, true);
+  screen('whoami', [intro()], null, true);
 }

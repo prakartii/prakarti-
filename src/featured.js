@@ -44,7 +44,7 @@ export function initFeatured({ reduced }) {
   // system-info card for the first screen
   const fetchCard = () => {
     const logo = el('div', 'nf-logo');
-    logo.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#e8e4ff" d="M60 6 76 36H44Z"/><path fill="#a9a2f5" d="M40 44h40l34 66H86L60 62 34 110H6Z"/><text x="60" y="108" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="24" fill="#f7b9cf">PD</text></svg>';
+    logo.innerHTML = '<svg viewBox="0 0 120 134" aria-hidden="true"><defs><linearGradient id="pdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c3b8ff"/><stop offset="1" stop-color="#f6a6d8"/></linearGradient></defs><path d="M60 5 114 36v62L60 129 6 98V36Z" fill="url(#pdg)" fill-opacity=".22" stroke="url(#pdg)" stroke-width="3" stroke-linejoin="round"/><path d="M60 17 104 42v50L60 117 16 92V42Z" fill="none" stroke="url(#pdg)" stroke-width="1" stroke-dasharray="2 4"/><g fill="none" stroke="url(#pdg)" stroke-width="9" stroke-linejoin="round"><path d="M32 91V44h13a13.5 13.5 0 0 1 0 27H32"/><path d="M67 44h4a23.5 23.5 0 0 1 0 47h-4Z"/></g><g fill="#fff"><circle cx="60" cy="5" r="3.5"/><circle cx="114" cy="98" r="3.5"/><circle cx="6" cy="98" r="3.5"/></g></svg>';
     const group = (cls, title, rows) => el('div', `nf-box ${cls}`, el('p', 'nf-head', title),
       ...rows.map(([k, v]) => el('p', '', el('span', 'nf-key', k), el('span', '', v))));
     return el('div', 'nf tm-gap', logo, el('div', 'nf-info',

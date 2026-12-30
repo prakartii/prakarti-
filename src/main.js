@@ -1,5 +1,4 @@
-import '@fontsource/space-grotesk/500.css';
-import '@fontsource/space-grotesk/700.css';
+import '@fontsource/jetbrains-mono/800.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '@fontsource/jetbrains-mono/latin-700.css';
 import '@fontsource-variable/fraunces/opsz.css';
@@ -24,7 +23,7 @@ const lenis = reduced ? null : new Lenis({ autoRaf: true, anchors: true });
 let world = null, ORDER = [];
 initToys({ act: id => world?.act(id) });
 initTerminal({ lenis });
-initFeatured({ reduced });
+initFeatured({ reduced });;
 
 const hide = () => loader.classList.add('done');
 hide(); // the homepage needs no 3D; the scenes further down load behind it

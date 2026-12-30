@@ -416,8 +416,8 @@ header nav button{font:500 .85rem var(--mono);background:none;color:var(--amber)
 }
 /* phones: the terminal takes the full width */
 @media (max-width:900px){.featured{width:100%}}
-/* homepage as a dusk Linux desktop */
-.station.hero{isolation:isolate;background:#4a4798 url('./dusk.svg') center bottom/cover no-repeat}
+/* homepage as a Linux desktop */
+.station.hero{isolation:isolate;background:#4a5cb4 url('./dusk.webp') 60% bottom/cover no-repeat}
 .hero h1,.hero .headline{color:#fff;text-shadow:0 2px 24px #14163f80}
 .hero h1 em{color:#ffc4e1}
 .hero .headline *{color:#fff}
@@ -447,11 +447,24 @@ body:has(#world.away) header nav{margin-left:auto;margin-right:1.2rem}
 @media (max-width:900px){body:has(#world.away) header .clock{display:none}body:has(#world.away) header nav{margin-right:0}}
 .station.hero .intro{background:none;box-shadow:none}
 @media (max-width:900px){.station.hero .intro{padding:0}}
-/* name and headline in a modern grotesk */
-.station.hero h1{font-family:'Space Grotesk',var(--body);font-weight:700;font-size:clamp(3.8rem,min(8.6vw,16.5vh),8.2rem);line-height:.9;letter-spacing:-.045em;text-shadow:none;filter:drop-shadow(0 6px 26px #14163f8c)}
-.station.hero h1 em{font-style:normal;font-weight:700;letter-spacing:-.045em;background:linear-gradient(100deg,#ffd0e8,#ff9fd0 40%,#b7a8ff 75%,#8fe3ff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
-.hero .headline{font-family:'Space Grotesk',var(--body);font-weight:500;letter-spacing:-.015em}
+/* monospace name and headline */
+.station.hero h1{font-family:'JetBrains Mono',var(--mono);font-weight:800;font-size:clamp(3.6rem,min(7.6vw,15.5vh),7.2rem);line-height:.98;letter-spacing:-.07em;text-shadow:0 6px 28px #14163f99}
+.station.hero h1 span,.station.hero h1 em{display:block}
+.station.hero h1 em{font-style:normal;font-weight:800;letter-spacing:-.07em;color:#ffc4e1}
+.station.hero h1 em::after{content:"_";color:#8fe9ff;animation:tm-blink 1s steps(1) infinite}
+.hero .headline{font-family:'JetBrains Mono',var(--mono);font-weight:500;font-size:1.12rem;line-height:1.55;letter-spacing:-.02em}
+.hero .headline::before{content:"// ";color:#8fe9ff}
 .hero .headline *{font-family:inherit}
-header .name{font-family:'Space Grotesk',var(--body);font-weight:700;letter-spacing:-.02em}
-@media (max-width:900px){.station.hero h1{font-size:min(20vw,5.6rem)}}
-.station.hero h1 em{display:inline-block;padding-bottom:.16em;margin-bottom:-.16em}
+.hero .btn,.hero .row>a,header .name,header nav a{font-family:'JetBrains Mono',var(--mono);letter-spacing:-.02em}
+.hero .btn{font-size:.86rem}
+header .name{font-weight:800}
+header nav a{font-size:.82rem;font-weight:500}
+/* emblem in the terminal */
+.nf-logo{width:8.2rem;filter:drop-shadow(0 0 14px #c3b8ff80)}
+/* dock */
+.dock{position:absolute;left:50%;translate:-50% 0;bottom:.8rem;display:flex;gap:.4rem;padding:.4rem;pointer-events:auto;background:#1d1c3acc;backdrop-filter:blur(14px);border:1px solid #ffffff26;border-radius:12px;box-shadow:0 14px 34px -14px #0b0c2e}
+.dock a{display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:8px;color:#e8e6ff;transition:translate .18s,background .18s}
+.dock a:hover,.dock a:focus-visible{background:#ffffff1f;translate:0 -4px}
+.dock svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:900px){.dock{display:none}.station.hero h1{font-size:min(16.5vw,5rem)}.hero .headline{font-size:.92rem}.station.hero{background-position:66% bottom}}
+@media (max-height:679px){.dock{display:none}}
